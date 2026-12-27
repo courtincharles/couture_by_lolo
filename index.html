@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Couture by Lolo — Montage Reel Instagram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bleu-couture': '#6892A5',
+                        'bleu-couture-dark': '#4E7283',
+                        'miel-doux': '#E8C678',
+                        'miel-soft': '#FBF3DC',
+                        'vert-sauge': '#7A9471',
+                        'vert-sauge-dark': '#5F7757',
+                        'creme': '#FCFBF7',
+                        'parchemin': '#F4EFE4',
+                        'ardoise': '#2C3E47',
+                        'ardoise-soft': '#52656F',
+                        'bordure': '#DDD4C2'
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html, body {
+            background-color: #FCFBF7;
+            color: #2C3E47;
+            font-family: "DM Sans", sans-serif;
+            overflow-x: hidden;
+        }
+        /* Masque les réglages avancés lorsque le Mode ultra-simple est actif */
+        body.simple-mode .advanced-only {
+            display: none !important;
+        }
+        /* Damier discret pour prévisualiser la transparence PNG */
+        .checker-bg {
+            background-image:
+                linear-gradient(45deg, #ece6d8 25%, transparent 25%),
+                linear-gradient(-45deg, #ece6d8 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #ece6d8 75%),
+                linear-gradient(-45deg, transparent 75%, #ece6d8 75%);
+            background-size: 12px 12px;
+            background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+        }
+        .timeline-item.drag-over {
+            border-color: #6892A5;
+            background-color: #FBF3DC;
+            transform: scale(1.01);
+        }
+        .timeline-item.dragging {
+            opacity: 0.55;
+        }
+        .aspect-reel {
+            aspect-ratio: 9 / 16;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-anim {
+            animation: toastIn 0.22s ease-out;
+        }
+        .step-tab[aria-selected="true"],
+        .step-tab.is-active {
+            background-color: #6892A5;
+            color: #FCFBF7;
+            border-color: #4E7283;
+            box-shadow: 0 4px 12px rgba(44, 62, 71, 0.14);
+        }
+        .step-tab[aria-selected="false"] {
+            background-color: #F4EFE4;
+            color: #2C3E47;
+            border-color: #DDD4C2;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-creme text-ardoise">
+    <!-- En-tête de l'Atelier -->
+    <header class="sticky top-0 z-30 bg-creme/95 backdrop-blur border-b-2 border-bordure">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-parchemin border-2 border-miel-doux flex items-center justify-center overflow-hidden shrink-0 shadow-xs">
+                    <!-- Emblème floral & bobine SVG par défaut -->
+                    <svg id="default-logo-svg" viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
+                        <circle cx="32" cy="32" r="26" fill="none" stroke="#E8C678" stroke-width="2.5" />
+                        <circle cx="32" cy="32" r="22" fill="none" stroke="#7A9471" stroke-width="1.2" stroke-dasharray="3 3" />
+                        <rect x="13" y="25" width="9" height="14" rx="2" fill="#6892A5" stroke="#2C3E47" stroke-width="1.4" />
+                        <line x1="12" y1="25" x2="23" y2="25" stroke="#E8C678" stroke-width="2.5" />
+                        <line x1="12" y1="39" x2="23" y2="39" stroke="#E8C678" stroke-width="2.5" />
+                        <circle cx="46" cy="18" r="5" fill="#E8C678" opacity="0.9" />
+                        <circle cx="46" cy="18" r="2" fill="#FCFBF7" />
+                        <path d="M24 36 Q32 22 42 36" fill="none" stroke="#2C3E47" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="32" cy="48" r="4" fill="#7A9471" />
+                    </svg>
+                    <canvas id="header-logo-canvas" width="96" height="96" class="hidden w-full h-full object-contain checker-bg"></canvas>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-script text-2xl sm:text-3xl font-bold text-bleu-couture leading-none truncate">Couture by Lolo</h1>
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-miel-soft text-ardoise border border-miel-doux">@couturebylolo66</span>
+                    </div>
+                    <p class="text-xs text-ardoise-soft font-medium truncate">Montage vertical 9:16 • Atelier Instagram</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <label for="header-logo-input" class="cursor-pointer min-h-[42px] px-3.5 py-2 rounded-2xl bg-parchemin hover:bg-miel-soft border-2 border-bordure text-ardoise font-extrabold text-xs inline-flex items-center gap-1.5">
+                    <span>🏷️ Logo PNG</span>
+                    <input type="file" id="header-logo-input" accept="image/png,image/webp,image/jpeg" class="sr-only">
+                </label>
+
+                <button
+                    type="button"
+                    id="simple-mode-toggle"
+                    role="switch"
+                    aria-checked="true"
+                    aria-pressed="true"
+                    class="min-h-[42px] px-3.5 py-1.5 rounded-2xl bg-parchemin border-2 border-bordure inline-flex items-center gap-2.5 font-extrabold text-xs text-ardoise"
+                >
+                    <span>Mode ultra-simple</span>
+                    <span id="simple-mode-track" class="w-12 h-6 rounded-full bg-vert-sauge p-0.5 flex items-center transition-colors">
+                        <span id="simple-mode-thumb" class="w-5 h-5 rounded-full bg-white shadow transition-transform translate-x-6"></span>
+                    </span>
+                    <span id="simple-mode-label" class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-vert-sauge text-white">ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal en 3 onglets -->
+    <main id="workspace-top" class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 pb-24 sm:pb-8 space-y-5">
+
+        <!-- Barre d'onglets supérieure -->
+        <nav aria-label="Étapes de montage" class="bg-white rounded-3xl border-2 border-bordure p-2 shadow-sm">
+            <div role="tablist" aria-label="Étapes du Reel Instagram" class="grid grid-cols-3 gap-2">
+                <button
+                    type="button"
+                    role="tab"
+                    id="tab-step-1"
+                    aria-controls="panel-step-1"
+                    aria-selected="true"
+                    data-step-tab="1"
+                    class="step-tab is-active min-h-[52px] px-3 py-2.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+                >
+                    <span>🎬</span>
+                    <span class="truncate">1. Importation vidéos</span>
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    id="tab-step-2"
+                    aria-controls="panel-step-2"
+                    aria-selected="false"
+                    data-step-tab="2"
+                    class="step-tab min-h-[52px] px-3 py-2.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+                >
+                    <span>✂️</span>
+                    <span class="truncate">2. Montage</span>
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    id="tab-step-3"
+                    aria-controls="panel-step-3"
+                    aria-selected="false"
+                    data-step-tab="3"
+                    class="step-tab min-h-[52px] px-3 py-2.5 rounded-2xl border-2 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition"
+                >
+                    <span>📲</span>
+                    <span class="truncate">3. Publication</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ONGLET 1 : 1. IMPORTATION VIDÉOS -->
+        <section
+            role="tabpanel"
+            id="panel-step-1"
+            aria-labelledby="tab-step-1"
+            data-step-panel="1"
+            class="bg-white rounded-3xl border-2 border-bordure p-5 sm:p-6 shadow-sm space-y-5"
+        >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-miel-soft text-ardoise border border-miel-doux">Onglet 1</span>
+                    <h2 class="font-serif text-2xl font-bold text-ardoise mt-1">1. Importation vidéos</h2>
+                    <p class="text-sm text-ardoise-soft">Importez vos rushs rapidement ; vous réglerez la vitesse, la découpe et le cadrage dans l'onglet 2. Montage.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <label for="video-input" class="cursor-pointer min-h-[48px] px-5 py-2.5 rounded-2xl bg-bleu-couture hover:bg-bleu-couture-dark text-white font-extrabold text-sm inline-flex items-center gap-2 shadow-sm">
+                        <span>🎬 Importer des vidéos</span>
+                        <input type="file" id="video-input" accept="video/*" multiple class="sr-only">
+                    </label>
+                    <button type="button" id="btn-demo-videos" class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-parchemin hover:bg-miel-soft border-2 border-miel-doux text-ardoise font-extrabold text-sm">
+                        ✨ Vidéos de démo
+                    </button>
+                </div>
+            </div>
+
+            <div id="videos-status-banner" class="rounded-2xl bg-parchemin border border-bordure px-4 py-2.5 text-xs font-bold text-ardoise flex flex-wrap items-center justify-between gap-2">
+                <span id="videos-count-label">0 vidéo importée</span>
+                <span class="text-ardoise-soft">Les réglages de chaque clip (vitesse, découpe, cadrage) se font dans 2. Montage.</span>
+            </div>
+
+            <div id="video-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div class="flex justify-end pt-2">
+                <button type="button" id="btn-continue-step-2" data-goto-tab="2" data-goto-step="2" class="min-h-[48px] px-6 py-2.5 rounded-2xl bg-vert-sauge hover:bg-vert-sauge-dark text-white font-extrabold text-sm inline-flex items-center gap-2 shadow-sm">
+                    <span>Continuer vers 2. Montage</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ONGLET 2 : 2. MONTAGE -->
+        <section
+            role="tabpanel"
+            id="panel-step-2"
+            aria-labelledby="tab-step-2"
+            data-step-panel="2"
+            hidden
+            class="bg-white rounded-3xl border-2 border-bordure p-5 sm:p-6 shadow-sm space-y-5"
+        >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-vert-sauge/15 text-vert-sauge-dark border border-vert-sauge/40">Onglet 2</span>
+                    <h2 class="font-serif text-2xl font-bold text-ardoise mt-1">2. Montage</h2>
+                    <p class="text-sm text-ardoise-soft">Insérez des Color Cards couture, glissez-déposez pour réordonner, et ajustez chaque clip (Réglages, Texte, Modifier).</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" id="preset-card-buttons"></div>
+            </div>
+
+            <div id="timeline-empty-hint" class="hidden rounded-2xl bg-miel-soft/70 border border-miel-doux px-4 py-3 text-xs font-bold text-ardoise flex flex-wrap items-center justify-between gap-2">
+                <span>Aucune vidéo importée pour l'instant : vous pouvez déjà organiser vos Color Cards ou importer des rushs.</span>
+                <button type="button" data-goto-tab="1" data-goto-step="1" class="px-3 py-1.5 rounded-xl bg-white border border-bordure text-ardoise font-extrabold">Importer des vidéos</button>
+            </div>
+
+            <ul id="timeline-list" class="space-y-3" aria-label="Frise de montage"></ul>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button type="button" data-goto-tab="1" data-goto-step="1" class="min-h-[48px] px-5 py-2.5 rounded-2xl bg-parchemin hover:bg-miel-soft border-2 border-bordure text-ardoise font-extrabold text-sm">
+                    ← 1. Importation vidéos
+                </button>
+                <button type="button" data-goto-tab="3" data-goto-step="3" class="min-h-[48px] px-6 py-2.5 rounded-2xl bg-bleu-couture hover:bg-bleu-couture-dark text-white font-extrabold text-sm">
+                    Passer à 3. Publication →
+                </button>
+            </div>
+        </section>
+
+        <!-- ONGLET 3 : 3. PUBLICATION -->
+        <section
+            role="tabpanel"
+            id="panel-step-3"
+            aria-labelledby="tab-step-3"
+            data-step-panel="3"
+            hidden
+            class="bg-white rounded-3xl border-2 border-bordure p-5 sm:p-6 shadow-sm space-y-6"
+        >
+            <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-bleu-couture/15 text-bleu-couture-dark border border-bleu-couture/40">Onglet 3</span>
+                <h2 class="font-serif text-2xl font-bold text-ardoise mt-1">3. Publication</h2>
+                <p class="text-sm text-ardoise-soft">Vérifiez le cadrage vertical 9:16, exportez votre vidéo en 720×1280 et copiez la légende.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Aperçu 9:16 -->
+                <div class="lg:col-span-5 flex flex-col items-center space-y-3">
+                    <div class="w-full max-w-[310px] rounded-3xl border-4 border-ardoise bg-ardoise overflow-hidden shadow-lg aspect-reel relative">
+                        <canvas id="export-preview-canvas" width="720" height="1280" class="w-full h-full object-cover block"></canvas>
+                    </div>
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-parchemin border-2 border-bordure font-bold text-sm text-ardoise">
+                        <input type="checkbox" id="export-logo-badge-toggle" checked class="w-4 h-4 accent-vert-sauge">
+                        <span>Afficher le badge @couturebylolo66</span>
+                    </label>
+                </div>
+
+                <!-- Actions d'export + légende + guide -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="rounded-2xl bg-parchemin border-2 border-bordure p-5 space-y-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" id="btn-export-reel" class="min-h-[52px] px-6 py-3 rounded-2xl bg-vert-sauge hover:bg-vert-sauge-dark text-white font-extrabold text-base shadow-sm inline-flex items-center gap-2">
+                                🎥 Exporter le Reel (720×1280)
+                            </button>
+                            <a id="download-reel-link" href="#" download="reel-couture-by-lolo.webm" class="hidden min-h-[52px] px-5 py-3 rounded-2xl bg-miel-doux hover:brightness-95 text-ardoise font-extrabold text-sm inline-flex items-center gap-2">
+                                ⬇️ Télécharger la vidéo
+                            </a>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-extrabold text-ardoise">
+                                <span id="export-status-text">Prêt pour l'assemblage</span>
+                                <span id="export-progress-pct">0 %</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full bg-white border border-bordure overflow-hidden">
+                                <div id="export-progress-bar" class="h-full bg-vert-sauge transition-all duration-150" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <video id="exported-video-player" controls class="hidden w-full max-w-[300px] rounded-2xl border-2 border-bordure bg-black aspect-reel"></video>
+                    </div>
+
+                    <!-- Légende Instagram -->
+                    <div class="rounded-2xl bg-creme border-2 border-bordure p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <label for="caption-textarea" class="font-extrabold text-sm text-ardoise">Légende Instagram prête</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btn-regen-caption" class="px-3 py-1.5 rounded-xl bg-parchemin hover:bg-miel-soft border border-bordure text-ardoise font-extrabold text-xs">
+                                    ✨ Adapter au montage
+                                </button>
+                                <button type="button" id="btn-copy-caption" class="px-3.5 py-1.5 rounded-xl bg-bleu-couture hover:bg-bleu-couture-dark text-white font-extrabold text-xs">
+                                    📋 Copier
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="caption-textarea" rows="4" class="w-full rounded-xl border-2 border-bordure bg-white p-3 text-sm text-ardoise focus:outline-none focus:border-bleu-couture">Nouveau projet à l'atelier ✨✂️ Retrouvez toutes les étapes en vidéo ! #couture #coutureaddict #faitmain #diycouture #couturebylolo66</textarea>
+                    </div>
+
+                    <!-- Guide en 3 étapes -->
+                    <div class="rounded-2xl bg-miel-soft/60 border-2 border-miel-doux p-4">
+                        <h3 class="font-extrabold text-sm text-ardoise mb-2">Publier en 3 gestes simples</h3>
+                        <ol class="list-decimal list-inside space-y-1 text-sm text-ardoise-soft font-medium">
+                            <li>Cliquez sur <strong>Exporter le Reel</strong> et attendez la fin de la barre verte.</li>
+                            <li>Téléchargez la vidéo et copiez la légende ci-dessus.</li>
+                            <li>Ouvrez Instagram, créez un <strong>Reel</strong>, sélectionnez votre fichier et collez la légende.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-start pt-2">
+                <button type="button" data-goto-tab="2" data-goto-step="2" class="min-h-[48px] px-5 py-2.5 rounded-2xl bg-parchemin hover:bg-miel-soft border-2 border-bordure text-ardoise font-extrabold text-sm">
+                    ← Retour au 2. Montage
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Barre d'onglets collante en bas sur mobile -->
+    <nav aria-label="Navigation rapide étapes" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-creme/95 backdrop-blur border-t-2 border-bordure px-2 py-2">
+        <div class="grid grid-cols-3 gap-1.5 max-w-md mx-auto">
+            <button type="button" data-step-tab="1" class="mobile-step-btn min-h-[48px] rounded-2xl font-extrabold text-xs bg-bleu-couture text-white">🎬 1. Vidéos</button>
+            <button type="button" data-step-tab="2" class="mobile-step-btn min-h-[48px] rounded-2xl font-extrabold text-xs bg-parchemin text-ardoise border border-bordure">✂️ 2. Montage</button>
+            <button type="button" data-step-tab="3" class="mobile-step-btn min-h-[48px] rounded-2xl font-extrabold text-xs bg-parchemin text-ardoise border border-bordure">📲 3. Publier</button>
+        </div>
+    </nav>
+
+    <!-- MODALE 0 : RÉGLAGES DU CLIP VIDÉO (ONGLET 2) -->
+    <div id="clip-settings-modal" class="hidden fixed inset-0 z-50 bg-ardoise/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-bordure max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-ardoise">Réglages du clip vidéo</h3>
+                    <p id="clip-settings-name" class="text-xs font-bold text-ardoise-soft truncate"></p>
+                </div>
+                <button type="button" id="clip-settings-close-btn" class="w-10 h-10 rounded-xl bg-parchemin font-extrabold text-ardoise">✕</button>
+            </div>
+
+            <div>
+                <p class="text-xs font-extrabold text-ardoise mb-1.5">Vitesse de lecture</p>
+                <div class="grid grid-cols-4 gap-2" id="clip-speed-buttons">
+                    <button type="button" data-clip-speed="0.75" class="py-2 rounded-xl border-2 text-xs font-extrabold">0.75×</button>
+                    <button type="button" data-clip-speed="1" class="py-2 rounded-xl border-2 text-xs font-extrabold">1×</button>
+                    <button type="button" data-clip-speed="1.25" class="py-2 rounded-xl border-2 text-xs font-extrabold">1.25×</button>
+                    <button type="button" data-clip-speed="1.5" class="py-2 rounded-xl border-2 text-xs font-extrabold">1.5×</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label for="clip-trim-start" class="block text-xs font-extrabold text-ardoise mb-1">Début (secondes)</label>
+                    <input type="number" id="clip-trim-start" min="0" step="0.5" value="0" class="w-full h-11 rounded-xl border-2 border-bordure px-3 text-sm font-bold text-ardoise">
+                </div>
+                <div>
+                    <label for="clip-trim-end" class="block text-xs font-extrabold text-ardoise mb-1">Fin (secondes)</label>
+                    <input type="number" id="clip-trim-end" min="0.5" step="0.5" value="4" class="w-full h-11 rounded-xl border-2 border-bordure px-3 text-sm font-bold text-ardoise">
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                    <label for="clip-scale-slider">Zoom / Cadrage</label>
+                    <span id="clip-scale-value">1.00×</span>
+                </div>
+                <input type="range" id="clip-scale-slider" min="1" max="1.8" step="0.05" value="1" class="w-full accent-bleu-couture cursor-pointer">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                        <label for="clip-pan-x-slider">Décalage horizontal</label>
+                        <span id="clip-pan-x-value">0 %</span>
+                    </div>
+                    <input type="range" id="clip-pan-x-slider" min="-40" max="40" step="1" value="0" class="w-full accent-bleu-couture cursor-pointer">
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                        <label for="clip-pan-y-slider">Décalage vertical</label>
+                        <span id="clip-pan-y-value">0 %</span>
+                    </div>
+                    <input type="range" id="clip-pan-y-slider" min="-40" max="40" step="1" value="0" class="w-full accent-bleu-couture cursor-pointer">
+                </div>
+            </div>
+
+            <label class="cursor-pointer inline-flex items-center gap-2 font-bold text-sm text-ardoise">
+                <input type="checkbox" id="clip-flip-h-toggle" class="w-4 h-4 accent-vert-sauge">
+                <span>Miroir horizontal (effet miroir)</span>
+            </label>
+
+            <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <button type="button" id="clip-settings-reset-btn" class="px-4 py-2.5 rounded-xl bg-parchemin border border-bordure text-ardoise font-extrabold text-xs">
+                    ↺ Réinitialiser
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" id="clip-settings-cancel-btn" class="px-4 py-2.5 rounded-xl bg-parchemin text-ardoise font-extrabold text-sm">Annuler</button>
+                    <button type="button" id="clip-settings-save-btn" class="px-5 py-2.5 rounded-xl bg-vert-sauge text-white font-extrabold text-sm">Appliquer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE 1 : TEXTE SUR VIDÉO -->
+    <div id="overlay-modal" class="hidden fixed inset-0 z-50 bg-ardoise/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-bordure max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="font-serif text-xl font-bold text-ardoise">Texte sur la vidéo</h3>
+                <button type="button" id="overlay-close-btn" class="w-10 h-10 rounded-xl bg-parchemin font-extrabold text-ardoise">✕</button>
+            </div>
+
+            <div>
+                <label for="overlay-text-input" class="block text-sm font-extrabold text-ardoise mb-1">Texte incrusté</label>
+                <input type="text" id="overlay-text-input" placeholder="Ex. : Point zigzag à 2.5 mm" class="w-full rounded-xl border-2 border-bordure px-3.5 py-2.5 text-sm font-semibold text-ardoise">
+            </div>
+
+            <div class="grid grid-cols-3 gap-2" id="overlay-style-buttons"></div>
+
+            <div>
+                <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                    <label for="overlay-y-slider">Position verticale exacte</label>
+                    <span id="overlay-y-value">50 %</span>
+                </div>
+                <input type="range" id="overlay-y-slider" min="0" max="100" step="1" value="50" class="w-full accent-bleu-couture cursor-pointer">
+                <div class="grid grid-cols-3 gap-2 mt-2">
+                    <button type="button" data-overlay-snap="18" class="py-1.5 rounded-xl bg-parchemin border border-bordure text-xs font-bold text-ardoise">Haut (18%)</button>
+                    <button type="button" data-overlay-snap="50" class="py-1.5 rounded-xl bg-parchemin border border-bordure text-xs font-bold text-ardoise">Milieu (50%)</button>
+                    <button type="button" data-overlay-snap="82" class="py-1.5 rounded-xl bg-parchemin border border-bordure text-xs font-bold text-ardoise">Bas (82%)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label for="overlay-color-input" class="block text-xs font-extrabold text-ardoise mb-1">Couleur du texte</label>
+                    <input type="color" id="overlay-color-input" value="#2C3E47" class="w-full h-11 rounded-xl border-2 border-bordure cursor-pointer">
+                </div>
+                <div>
+                    <label for="overlay-duration-input" class="block text-xs font-extrabold text-ardoise mb-1">Durée d'affichage (s)</label>
+                    <input type="number" id="overlay-duration-input" min="1" max="15" step="0.5" value="3" class="w-full h-11 rounded-xl border-2 border-bordure px-3 text-sm font-bold text-ardoise">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <button type="button" id="overlay-clear-btn" class="px-4 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 font-extrabold text-sm">Supprimer</button>
+                <div class="flex gap-2">
+                    <button type="button" id="overlay-cancel-btn" class="px-4 py-2.5 rounded-xl bg-parchemin text-ardoise font-extrabold text-sm">Annuler</button>
+                    <button type="button" id="overlay-save-btn" class="px-5 py-2.5 rounded-xl bg-vert-sauge text-white font-extrabold text-sm">Enregistrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE 2 : ÉDITEUR GRAPHIQUE COLOR CARD -->
+    <div id="card-editor-modal" class="hidden fixed inset-0 z-50 bg-ardoise/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl border-2 border-bordure max-w-4xl w-full p-5 sm:p-6 shadow-2xl max-h-[94vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between border-b border-bordure pb-3">
+                <h3 class="font-serif text-2xl font-bold text-ardoise">Personnaliser la Color Card</h3>
+                <button type="button" id="card-close-btn" class="w-10 h-10 rounded-xl bg-parchemin font-extrabold text-ardoise">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="w-full max-w-[260px] rounded-3xl border-4 border-ardoise overflow-hidden aspect-reel shadow-md bg-parchemin">
+                        <canvas id="card-preview-canvas" width="720" height="1280" class="w-full h-full object-cover block"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="editor-text-input" class="block text-xs font-extrabold text-ardoise mb-1">Titre principal</label>
+                            <input type="text" id="editor-text-input" class="w-full rounded-xl border-2 border-bordure px-3 py-2 text-sm font-bold text-ardoise">
+                        </div>
+                        <div>
+                            <label for="editor-subtitle-input" class="block text-xs font-extrabold text-ardoise mb-1">Sous-titre</label>
+                            <input type="text" id="editor-subtitle-input" class="w-full rounded-xl border-2 border-bordure px-3 py-2 text-sm font-semibold text-ardoise">
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-extrabold text-ardoise mb-1.5">Fonds couture &amp; tapisserie (9:16)</p>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="card-pattern-buttons"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div id="card-mode-buttons" class="grid grid-cols-3 gap-1.5"></div>
+                        <div class="flex items-center gap-2">
+                            <label for="editor-bg-custom" class="text-xs font-extrabold text-ardoise">Fond</label>
+                            <input type="color" id="editor-bg-custom" value="#E8C678" class="w-full h-10 rounded-xl border-2 border-bordure cursor-pointer">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="editor-fg-custom" class="text-xs font-extrabold text-ardoise">Texte</label>
+                            <input type="color" id="editor-fg-custom" value="#2C3E47" class="w-full h-10 rounded-xl border-2 border-bordure cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl bg-parchemin border border-bordure p-3.5 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-ardoise">Photo de fond personnalisée</span>
+                            <div class="flex items-center gap-2">
+                                <label for="card-image-input" class="cursor-pointer px-3 py-1.5 rounded-xl bg-white border-2 border-bordure text-xs font-extrabold text-ardoise">
+                                    📷 Importer une photo
+                                    <input type="file" id="card-image-input" accept="image/*" class="sr-only">
+                                </label>
+                                <button type="button" id="btn-card-image-clear" class="hidden px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-extrabold">Retirer</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-card-img-mode="overlay" class="py-1.5 rounded-xl border-2 text-xs font-extrabold">Fond photo + texte</button>
+                            <button type="button" data-card-img-mode="photo-only" class="py-1.5 rounded-xl border-2 text-xs font-extrabold">Photo seule</button>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-ardoise-soft">
+                                <label for="card-veil-slider">Voile de lisibilité</label>
+                                <span id="card-veil-value">45 %</span>
+                            </div>
+                            <input type="range" id="card-veil-slider" min="0" max="85" step="5" value="45" class="w-full accent-bleu-couture cursor-pointer">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                                <label for="editor-size-slider">Taille du titre</label>
+                                <span id="editor-size-value">76 px</span>
+                            </div>
+                            <input type="range" id="editor-size-slider" min="44" max="118" step="2" value="76" class="w-full accent-bleu-couture cursor-pointer">
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-xs text-ardoise mb-1.5">Durée (secondes)</p>
+                            <div class="grid grid-cols-5 gap-1.5" id="editor-duration-buttons"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bloc Logo PNG transparent dédié à la Color Card -->
+                    <div class="rounded-2xl bg-parchemin border-2 border-bordure p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="font-extrabold text-sm text-ardoise">Logo PNG transparent dans ce carton</p>
+                                <p class="text-xs font-medium text-ardoise-soft">Détourage automatique du fond noir/clair, position &amp; opacité</p>
+                            </div>
+                            <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border-2 border-bordure font-bold text-xs text-ardoise">
+                                <input type="checkbox" id="card-logo-enabled-toggle" class="w-4 h-4 accent-vert-sauge">
+                                <span>Activer</span>
+                            </label>
+                        </div>
+
+                        <div id="card-logo-controls" class="space-y-3 pt-2 border-t border-bordure">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label for="card-logo-input" class="cursor-pointer min-h-[40px] px-3.5 py-2 rounded-xl bg-bleu-couture hover:bg-bleu-couture-dark text-white font-extrabold text-xs inline-flex items-center gap-1.5">
+                                    <span>🏷️ Importer un logo PNG</span>
+                                    <input type="file" id="card-logo-input" accept="image/png,image/webp,image/jpeg" class="sr-only">
+                                </label>
+                                <button type="button" id="btn-card-logo-atelier" class="min-h-[40px] px-3 py-2 rounded-xl bg-white hover:bg-miel-soft border-2 border-miel-doux text-ardoise font-extrabold text-xs">
+                                    ✨ Utiliser le logo Atelier
+                                </button>
+                                <button type="button" id="btn-card-logo-clear" class="hidden min-h-[40px] px-3 py-2 rounded-xl bg-white hover:bg-red-50 border-2 border-red-200 text-red-700 font-extrabold text-xs">
+                                    Retirer
+                                </button>
+                            </div>
+
+                            <div class="rounded-xl bg-white border border-bordure p-3 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold text-ardoise">Détourage du fond</span>
+                                    <div class="flex items-center gap-1.5" id="logo-key-mode-buttons">
+                                        <button type="button" data-key-mode="auto" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border">Auto</button>
+                                        <button type="button" data-key-mode="dark" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border">Fond noir</button>
+                                        <button type="button" data-key-mode="light" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border">Fond clair</button>
+                                        <button type="button" data-key-mode="none" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border">Brut</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] font-bold text-ardoise-soft">
+                                        <label for="logo-key-tolerance">Seuil de détourage (bord)</label>
+                                        <span id="logo-key-tolerance-value">38</span>
+                                    </div>
+                                    <input type="range" id="logo-key-tolerance" min="8" max="90" step="1" value="38" class="w-full accent-vert-sauge cursor-pointer">
+                                </div>
+                            </div>
+
+                            <div id="card-logo-preview-row" class="hidden flex items-center gap-3 bg-white rounded-xl p-2 border border-bordure">
+                                <img id="card-logo-thumb" src="" alt="Aperçu logo carton" class="w-12 h-12 object-contain rounded-lg checker-bg p-1 shrink-0">
+                                <p id="card-logo-status" class="text-xs font-bold text-ardoise-soft">Logo PNG détouré prêt pour ce carton</p>
+                            </div>
+
+                            <div>
+                                <p class="font-extrabold text-xs text-ardoise mb-1.5">Position du logo</p>
+                                <div class="grid grid-cols-5 gap-1.5" id="card-logo-pos-buttons"></div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                                        <label for="card-logo-size-slider">Taille (% largeur)</label>
+                                        <span id="card-logo-size-value">28 %</span>
+                                    </div>
+                                    <input type="range" id="card-logo-size-slider" min="12" max="48" step="1" value="28" class="w-full accent-bleu-couture cursor-pointer">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-extrabold text-ardoise mb-1">
+                                        <label for="card-logo-opacity-slider">Opacité</label>
+                                        <span id="card-logo-opacity-value">100 %</span>
+                                    </div>
+                                    <input type="range" id="card-logo-opacity-slider" min="20" max="100" step="5" value="100" class="w-full accent-bleu-couture cursor-pointer">
+                                </div>
+                            </div>
+
+                            <label class="cursor-pointer inline-flex items-center gap-2 font-bold text-xs text-ardoise">
+                                <input type="checkbox" id="card-logo-frame-toggle" class="w-4 h-4 accent-vert-sauge">
+                                <span>Médaillon crème rond (optionnel)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <label class="cursor-pointer inline-flex items-center gap-2 font-bold text-sm text-ardoise">
+                        <input type="checkbox" id="editor-signature-toggle" class="w-5 h-5 accent-vert-sauge">
+                        <span>Afficher la signature @couturebylolo66</span>
+                    </label>
+
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" id="card-cancel-btn" class="px-4 py-2.5 rounded-xl bg-parchemin text-ardoise font-extrabold text-sm">Annuler</button>
+                        <button type="button" id="card-save-btn" class="px-6 py-2.5 rounded-xl bg-vert-sauge hover:bg-vert-sauge-dark text-white font-extrabold text-sm">Valider le carton</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone de notification (Toast) -->
+    <div id="toast-container" class="fixed bottom-20 sm:bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const $ = (id) => document.getElementById(id);
+
+            // État global
+            window.simpleMode = true;
+            let activeStepTab = 1;
+            let items = [];
+            let editingClipSettingsId = null;
+            let clipDraft = null;
+            let editingOverlayVideoId = null;
+            let editingCardId = null;
+            let cardDraft = null;
+            let dragSourceId = null;
+            let pointerDragId = null;
+            let logoKeyMode = 'auto';
+            let logoKeyTolerance = 38;
+            let atelierLogoCanvas = null;
+            let atelierLogoDataUrl = '';
+
+            const cardImageCache = new Map();
+            const keyedLogoCache = new Map();
+            const patternCanvasCache = new Map();
+
+            const OVERLAY_STYLES = [
+                { id: 'pill', label: 'Pilule' },
+                { id: 'ribbon', label: 'Ruban' },
+                { id: 'shadow', label: 'Ombre douce' }
+            ];
+
+            const PATTERNS = [
+                { id: 'patchwork', label: 'Patchwork brodé' },
+                { id: 'tapestry', label: 'Tapisserie fleurie' },
+                { id: 'linen_spools', label: 'Lin & bobines' },
+                { id: 'atelier_blue', label: 'Bleu atelier' },
+                { id: 'honey_gold', label: 'Miel & dorure' },
+                { id: 'jouy', label: 'Toile de Jouy' },
+                { id: 'none', label: 'Uni / Photo' }
+            ];
+
+            const CARD_MODES = [
+                { id: 'solid', label: 'Uni' },
+                { id: 'gradient', label: 'Dégradé' },
+                { id: 'framed', label: 'Encadré' }
+            ];
+
+            const CARD_LOGO_POSITIONS = [
+                { id: 'top', label: 'Haut' },
+                { id: 'center', label: 'Centre' },
+                { id: 'bottom', label: 'Bas' },
+                { id: 'corner', label: 'Coin haut' },
+                { id: 'watermark', label: 'Filigrane' }
+            ];
+
+            const DURATIONS = [2, 3, 4, 5, 6];
+
+            const PRESET_CARDS = [
+                { label: 'Patron', text: '1 : Patron', subtitle: 'Préparation & coupe', bg: '#E8C678', fg: '#2C3E47', pattern: 'patchwork' },
+                { label: 'Couture', text: '2 : Couture', subtitle: 'Assemblage à la machine', bg: '#6892A5', fg: '#FCFBF7', pattern: 'atelier_blue' },
+                { label: 'Finitions', text: '3 : Finitions', subtitle: 'Surfilage & repassage', bg: '#7A9471', fg: '#FCFBF7', pattern: 'tapestry' },
+                { label: 'Résultat', text: 'Résultat ✨', subtitle: '@couturebylolo66', bg: '#FCFBF7', fg: '#2C3E47', pattern: 'jouy' }
+            ];
+
+            function uid(prefix) {
+                return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+            }
+
+            function showToast(message, icon = '✨') {
+                const container = $('toast-container');
+                if (!container) return;
+                const el = document.createElement('div');
+                el.className = 'toast-anim bg-ardoise text-creme px-4 py-2.5 rounded-2xl shadow-lg border border-miel-doux/50 text-sm font-bold flex items-center gap-2';
+                el.textContent = `${icon} ${message}`;
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 2800);
+            }
+
+            // --- NAVIGATION DÉFENSIVE PAR ONGLETS (1, 2, 3) ---
+            function switchTab(tabId, options = {}) {
+                const target = Math.max(1, Math.min(3, Number(tabId) || 1));
+                activeStepTab = target;
+
+                document.querySelectorAll('[role="tab"][data-step-tab]').forEach((tab) => {
+                    const isSelected = Number(tab.dataset.stepTab) === target;
+                    tab.setAttribute('aria-selected', String(isSelected));
+                    tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+                    tab.classList.toggle('is-active', isSelected);
+                });
+
+                document.querySelectorAll('[data-step-panel]').forEach((panel) => {
+                    const isCurrent = Number(panel.dataset.stepPanel) === target;
+                    panel.hidden = !isCurrent;
+                    panel.classList.toggle('is-active', isCurrent);
+                });
+
+                document.querySelectorAll('.mobile-step-btn[data-step-tab]').forEach((btn) => {
+                    const isActive = Number(btn.dataset.stepTab) === target;
+                    btn.classList.toggle('is-active', isActive);
+                    btn.className = isActive
+                        ? 'mobile-step-btn is-active min-h-[48px] rounded-2xl font-extrabold text-xs bg-bleu-couture text-white shadow-sm'
+                        : 'mobile-step-btn min-h-[48px] rounded-2xl font-extrabold text-xs bg-parchemin text-ardoise border border-bordure';
+                });
+
+                if (target === 2) {
+                    renderTimeline();
+                } else if (target === 3) {
+                    renderExportPreview();
+                }
+
+                if (options.scrollToTop !== false) {
+                    const topAnchor = $('workspace-top');
+                    if (topAnchor && typeof topAnchor.scrollIntoView === 'function') {
+                        topAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }
+            }
+            window.switchTab = switchTab;
+
+            function bindStepTabs() {
+                const tablist = document.querySelector('[role="tablist"]');
+
+                const btnStep2 = $('btn-continue-step-2');
+                if (btnStep2) {
+                    btnStep2.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        switchTab(2);
+                    });
+                }
+
+                document.addEventListener('click', (e) => {
+                    const navEl = e.target.closest('[data-goto-tab], [data-goto-step], [role="tab"][data-step-tab], .mobile-step-btn[data-step-tab]');
+                    if (!navEl) return;
+                    const stepVal = navEl.dataset.gotoTab || navEl.dataset.gotoStep || navEl.dataset.stepTab;
+                    if (!stepVal) return;
+                    e.preventDefault();
+                    switchTab(Number(stepVal));
+                });
+
+                tablist?.addEventListener('keydown', (e) => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    e.preventDefault();
+                    const next = e.key === 'ArrowRight'
+                        ? (activeStepTab % 3) + 1
+                        : ((activeStepTab + 1) % 3) + 1;
+                    switchTab(next);
+                    $(`tab-step-${next}`)?.focus();
+                });
+
+                let touchStartX = 0;
+                let touchStartY = 0;
+                document.addEventListener('touchstart', (e) => {
+                    if (e.target.closest('input, textarea, select, #timeline-list, #clip-settings-modal, #overlay-modal, #card-editor-modal')) {
+                        touchStartX = 0;
+                        return;
+                    }
+                    const t = e.touches && e.touches[0];
+                    if (!t) return;
+                    touchStartX = t.clientX;
+                    touchStartY = t.clientY;
+                }, { passive: true });
+
+                document.addEventListener('touchend', (e) => {
+                    if (!touchStartX) return;
+                    const t = e.changedTouches && e.changedTouches[0];
+                    if (!t) return;
+                    const dx = t.clientX - touchStartX;
+                    const dy = t.clientY - touchStartY;
+                    touchStartX = 0;
+                    if (Math.abs(dx) > 85 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+                        if (dx < 0 && activeStepTab < 3) switchTab(activeStepTab + 1);
+                        if (dx > 0 && activeStepTab > 1) switchTab(activeStepTab - 1);
+                    }
+                }, { passive: true });
+            }
+
+            // --- DÉTOURAGE AUTOMATIQUE DE FOND (FLOOD-FILL SUR BORDS) ---
+            function keyOutBackgroundCanvas(img, mode = 'auto', tolerance = 38) {
+                if (!img) return null;
+                const natW = img.naturalWidth || img.width || 0;
+                const natH = img.naturalHeight || img.height || 0;
+                if (!natW || !natH) return null;
+
+                const maxDim = 512;
+                const scale = Math.min(1, maxDim / Math.max(natW, natH));
+                const w = Math.max(1, Math.round(natW * scale));
+                const h = Math.max(1, Math.round(natH * scale));
+
+                const c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                const ctx = c.getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(img, 0, 0, w, h);
+
+                if (mode === 'none') return c;
+
+                const imageData = ctx.getImageData(0, 0, w, h);
+                const data = imageData.data;
+
+                const corners = [
+                    0,
+                    (w - 1) * 4,
+                    (h - 1) * w * 4,
+                    ((h - 1) * w + (w - 1)) * 4
+                ];
+                let bgR = 0, bgG = 0, bgB = 0, count = 0;
+                for (const idx of corners) {
+                    if (data[idx + 3] > 20) {
+                        bgR += data[idx];
+                        bgG += data[idx + 1];
+                        bgB += data[idx + 2];
+                        count++;
+                    }
+                }
+                if (count > 0) { bgR /= count; bgG /= count; bgB /= count; }
+
+                const luma = bgR * 0.299 + bgG * 0.587 + bgB * 0.114;
+                const effectiveMode = mode === 'auto' ? (luma < 95 ? 'dark' : 'light') : mode;
+                const tol = Math.max(8, Math.min(100, Number(tolerance) || 38));
+
+                const visited = new Uint8Array(w * h);
+                const queue = new Int32Array(w * h);
+                let head = 0;
+                let tail = 0;
+
+                const matchesBg = (pxIdx) => {
+                    const i = pxIdx * 4;
+                    if (data[i + 3] < 15) return true;
+                    const r = data[i], g = data[i + 1], b = data[i + 2];
+                    const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
+                    if (dist <= tol * 1.45) return true;
+                    if (effectiveMode === 'dark') return (r + g + b) / 3 <= tol * 1.15;
+                    if (effectiveMode === 'light') return (r + g + b) / 3 >= 255 - tol * 1.15;
+                    return false;
+                };
+
+                for (let x = 0; x < w; x++) {
+                    const top = x;
+                    const bot = (h - 1) * w + x;
+                    if (!visited[top] && matchesBg(top)) { visited[top] = 1; queue[tail++] = top; }
+                    if (!visited[bot] && matchesBg(bot)) { visited[bot] = 1; queue[tail++] = bot; }
+                }
+                for (let y = 0; y < h; y++) {
+                    const left = y * w;
+                    const right = y * w + (w - 1);
+                    if (!visited[left] && matchesBg(left)) { visited[left] = 1; queue[tail++] = left; }
+                    if (!visited[right] && matchesBg(right)) { visited[right] = 1; queue[tail++] = right; }
+                }
+
+                while (head < tail) {
+                    const p = queue[head++];
+                    const x = p % w;
+                    const y = (p - x) / w;
+                    if (x > 0) { const n = p - 1; if (!visited[n] && matchesBg(n)) { visited[n] = 1; queue[tail++] = n; } }
+                    if (x < w - 1) { const n = p + 1; if (!visited[n] && matchesBg(n)) { visited[n] = 1; queue[tail++] = n; } }
+                    if (y > 0) { const n = p - w; if (!visited[n] && matchesBg(n)) { visited[n] = 1; queue[tail++] = n; } }
+                    if (y < h - 1) { const n = p + w; if (!visited[n] && matchesBg(n)) { visited[n] = 1; queue[tail++] = n; } }
+                }
+
+                for (let p = 0; p < w * h; p++) {
+                    const i = p * 4;
+                    if (visited[p]) {
+                        data[i + 3] = 0;
+                    } else if (data[i + 3] > 0) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
+                        if (dist < tol * 2.1) {
+                            const ratio = Math.max(0, Math.min(1, (dist - tol * 0.9) / (tol * 1.2)));
+                            data[i + 3] = Math.round(data[i + 3] * ratio);
+                        }
+                    }
+                }
+
+                ctx.putImageData(imageData, 0, 0);
+                return c;
+            }
+
+            function getKeyedLogoCanvas(src, mode = logoKeyMode, tolerance = logoKeyTolerance, onReady) {
+                if (!src) return null;
+                const cacheKey = `${src.slice(0, 120)}|${src.length}|${mode}|${tolerance}`;
+                if (keyedLogoCache.has(cacheKey)) return keyedLogoCache.get(cacheKey);
+
+                const existingImg = cardImageCache.get(src);
+                if (existingImg && existingImg.complete && existingImg.naturalWidth > 0) {
+                    const keyed = keyOutBackgroundCanvas(existingImg, mode, tolerance);
+                    if (keyed) keyedLogoCache.set(cacheKey, keyed);
+                    return keyed;
+                }
+
+                if (!existingImg) {
+                    const img = new Image();
+                    img.onload = () => {
+                        cardImageCache.set(src, img);
+                        const keyed = keyOutBackgroundCanvas(img, mode, tolerance);
+                        if (keyed) keyedLogoCache.set(cacheKey, keyed);
+                        if (typeof onReady === 'function') onReady();
+                    };
+                    img.src = src;
+                    cardImageCache.set(src, img);
+                }
+                return null;
+            }
+
+            function buildDefaultCoutureByLoloLogo() {
+                const c = document.createElement('canvas');
+                c.width = 512;
+                c.height = 512;
+                const ctx = c.getContext('2d');
+
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, 512, 512);
+
+                const cx = 256, cy = 256, r = 166;
+                ctx.save();
+                ctx.strokeStyle = '#E8C678';
+                ctx.lineWidth = 6;
+                ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(cx, cy, r - 11, 0, Math.PI * 2); ctx.stroke();
+
+                ctx.strokeStyle = '#6892A5';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.moveTo(118, 260);
+                ctx.bezierCurveTo(185, 340, 360, 75, 434, 215);
+                ctx.stroke();
+
+                ctx.fillStyle = '#E8C678';
+                ctx.fillRect(74, 232, 52, 66);
+                ctx.fillStyle = '#6892A5';
+                ctx.fillRect(80, 242, 40, 46);
+
+                const petals = [
+                    { x: 138, y: 162, c: '#FCFBF7' },
+                    { x: 356, y: 142, c: '#E8C678' },
+                    { x: 374, y: 378, c: '#FCFBF7' }
+                ];
+                for (const p of petals) {
+                    for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+                        ctx.fillStyle = p.c;
+                        ctx.beginPath();
+                        ctx.ellipse(p.x + Math.cos(a) * 16, p.y + Math.sin(a) * 16, 12, 7, a, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.fillStyle = '#E8C678';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, Math.PI * 2); ctx.fill();
+                }
+
+                ctx.fillStyle = '#7A9471';
+                [128, 210, 320, 405].forEach((ang, i) => {
+                    const rad = (ang * Math.PI) / 180;
+                    ctx.beginPath();
+                    ctx.ellipse(cx + Math.cos(rad) * (r + 12), cy + Math.sin(rad) * (r + 12), 18, 8, rad + (i % 2 ? 0.5 : -0.5), 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.fillStyle = '#6892A5';
+                ctx.textAlign = 'center';
+                ctx.font = '700 72px "Dancing Script", cursive';
+                ctx.fillText('Couture', cx, 232);
+                ctx.fillStyle = '#E8C678';
+                ctx.font = '700 28px "Playfair Display", serif';
+                ctx.fillText('BY', cx, 266);
+                ctx.fillStyle = '#6892A5';
+                ctx.font = '700 84px "Dancing Script", cursive';
+                ctx.fillText('Lolo', cx, 332);
+                ctx.restore();
+
+                const keyed = keyOutBackgroundCanvas(c, 'dark', 42);
+                atelierLogoCanvas = keyed || c;
+                atelierLogoDataUrl = atelierLogoCanvas.toDataURL('image/png');
+                renderHeaderLogo();
+            }
+
+            function renderHeaderLogo() {
+                const canvas = $('header-logo-canvas');
+                const svg = $('default-logo-svg');
+                if (!canvas || !atelierLogoCanvas) return;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(atelierLogoCanvas, 0, 0, canvas.width, canvas.height);
+                canvas.classList.remove('hidden');
+                svg?.classList.add('hidden');
+            }
+
+            // --- MODE ULTRA-SIMPLE (ON / OFF) ---
+            function applySimpleModeUI() {
+                const isOn = Boolean(window.simpleMode);
+                document.body.classList.toggle('simple-mode', isOn);
+
+                const btn = $('simple-mode-toggle');
+                const track = $('simple-mode-track');
+                const thumb = $('simple-mode-thumb');
+                const label = $('simple-mode-label');
+
+                if (btn) {
+                    btn.setAttribute('aria-pressed', String(isOn));
+                    btn.setAttribute('aria-checked', String(isOn));
+                }
+                if (track) {
+                    track.classList.toggle('bg-vert-sauge', isOn);
+                    track.classList.toggle('bg-ardoise', !isOn);
+                }
+                if (thumb) {
+                    thumb.classList.toggle('translate-x-6', isOn);
+                    thumb.classList.toggle('translate-x-0', !isOn);
+                }
+                if (label) {
+                    label.textContent = isOn ? 'ON' : 'OFF';
+                    label.className = isOn
+                        ? 'text-xs font-extrabold px-2 py-0.5 rounded-lg bg-vert-sauge text-white'
+                        : 'text-xs font-extrabold px-2 py-0.5 rounded-lg bg-miel-doux text-ardoise';
+                }
+            }
+
+            function bindSimpleModeSwitch() {
+                const btn = $('simple-mode-toggle');
+                if (!btn) return;
+                btn.addEventListener('click', () => {
+                    window.simpleMode = !window.simpleMode;
+                    applySimpleModeUI();
+                    showToast(
+                        window.simpleMode ? 'Mode ultra-simple activé (ON)' : 'Réglages avancés affichés (OFF)',
+                        window.simpleMode ? '🌿' : '⚙️'
+                    );
+                });
+                applySimpleModeUI();
+            }
+
+            $('header-logo-input')?.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || '');
+                    const img = new Image();
+                    img.onload = () => {
+                        cardImageCache.set(dataUrl, img);
+                        const keyed = keyOutBackgroundCanvas(img, logoKeyMode, logoKeyTolerance);
+                        atelierLogoCanvas = keyed || img;
+                        atelierLogoDataUrl = atelierLogoCanvas.toDataURL('image/png');
+                        keyedLogoCache.clear();
+                        renderHeaderLogo();
+                        renderExportPreview();
+                        showToast('Logo détouré et mis à jour !', '🖼️');
+                    };
+                    img.onerror = () => showToast('Impossible de charger ce logo.', '⚠️');
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // --- IMPORT VIDÉO (IMMÉDIAT, SANS BLOCAGE CODEC) ---
+            function createVideoItem(name, url, duration = 4) {
+                return {
+                    id: uid('vid'),
+                    type: 'video',
+                    name,
+                    url,
+                    duration,
+                    trimStart: 0,
+                    trimEnd: duration,
+                    speed: 1,
+                    scale: 1,
+                    panX: 0,
+                    panY: 0,
+                    flipH: false,
+                    codecWarning: false,
+                    overlay: {
+                        text: '',
+                        style: 'pill',
+                        y: 50,
+                        color: '#2C3E47',
+                        duration: 3
+                    }
+                };
+            }
+
+            $('video-input')?.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                e.target.value = '';
+                if (!files.length) return;
+
+                files.forEach((file) => {
+                    const url = URL.createObjectURL(file);
+                    const vidItem = createVideoItem(file.name.replace(/\.[^/.]+$/, '') || 'Vidéo', url, 4);
+                    items.push(vidItem);
+
+                    const probe = document.createElement('video');
+                    probe.preload = 'metadata';
+                    probe.src = url;
+                    probe.onloadedmetadata = () => {
+                        if (Number.isFinite(probe.duration) && probe.duration > 0) {
+                            vidItem.duration = Math.min(20, Number(probe.duration.toFixed(1)));
+                            vidItem.trimEnd = vidItem.duration;
+                            renderVideosGrid();
+                            renderTimeline();
+                        }
+                    };
+                    probe.onerror = () => {
+                        vidItem.codecWarning = true;
+                        renderVideosGrid();
+                    };
+                });
+
+                renderAll();
+                showToast(`${files.length} vidéo(s) ajoutée(s) !`, '🎬');
+            });
+
+            $('btn-demo-videos')?.addEventListener('click', async () => {
+                const colors = ['#6892A5', '#7A9471'];
+                const labels = ['Démo Coupe Tissu', 'Démo Machine'];
+                for (let i = 0; i < 2; i++) {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 360;
+                    canvas.height = 640;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = colors[i];
+                    ctx.fillRect(0, 0, 360, 640);
+                    ctx.fillStyle = '#FCFBF7';
+                    ctx.font = 'bold 28px "DM Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(labels[i], 180, 320);
+
+                    if (canvas.captureStream && typeof MediaRecorder !== 'undefined') {
+                        try {
+                            const stream = canvas.captureStream(15);
+                            const rec = new MediaRecorder(stream);
+                            const chunks = [];
+                            rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+                            const done = new Promise((res) => { rec.onstop = res; });
+                            rec.start();
+                            await new Promise((r) => setTimeout(r, 600));
+                            rec.stop();
+                            await done;
+                            const blob = new Blob(chunks, { type: chunks[0]?.type || 'video/webm' });
+                            items.push(createVideoItem(labels[i], URL.createObjectURL(blob), 3));
+                            continue;
+                        } catch (_) {}
+                    }
+                    items.push(createVideoItem(labels[i], '', 3));
+                }
+                renderAll();
+                showToast('2 vidéos de démo ajoutées !', '✨');
+            });
+
+            // --- RENDU ONGLET 1 (ALLÉGÉ : IMPORT RAPIDE) ---
+            function renderVideosGrid() {
+                const grid = $('video-list');
+                const countLabel = $('videos-count-label');
+                if (!grid) return;
+
+                const videoItems = items.filter((it) => it.type === 'video');
+                if (countLabel) {
+                    countLabel.textContent = `${videoItems.length} vidéo(s) importée(s)`;
+                }
+
+                if (!videoItems.length) {
+                    grid.innerHTML = `
+                        <div class="col-span-full rounded-2xl border-2 border-dashed border-bordure bg-parchemin/60 p-8 text-center">
+                            <p class="font-bold text-ardoise">Aucune vidéo importée pour le moment</p>
+                            <p class="text-sm text-ardoise-soft mt-1">Cliquez sur « Importer des vidéos » ou testez avec les vidéos de démo.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = videoItems.map((v) => `
+                    <div class="rounded-2xl border-2 border-bordure bg-parchemin p-3 space-y-3">
+                        <div class="relative rounded-xl overflow-hidden bg-ardoise aspect-reel max-h-56 w-full">
+                            ${v.url
+                                ? `<video src="${v.url}" controls muted playsinline class="w-full h-full object-cover"></video>`
+                                : `<div class="w-full h-full flex items-center justify-center text-creme font-bold text-sm p-4 text-center">${v.name}</div>`
+                            }
+                            ${v.overlay?.text ? `<span class="absolute bottom-2 left-2 right-2 bg-ardoise/85 text-creme text-xs font-bold px-2.5 py-1 rounded-lg truncate">💬 ${v.overlay.text}</span>` : ''}
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-extrabold text-sm text-ardoise truncate">${v.name}</p>
+                            <span class="text-xs font-bold text-ardoise-soft shrink-0">${v.duration}s</span>
+                        </div>
+                        ${v.codecWarning ? `<p class="text-[11px] font-bold text-amber-800 bg-miel-soft px-2.5 py-1 rounded-lg">Aperçu local limité, clip conservé dans le montage.</p>` : ''}
+                        <div class="flex items-center justify-between gap-2">
+                            <button type="button" data-goto-tab="2" class="flex-1 min-h-[38px] rounded-xl bg-white hover:bg-miel-soft border border-bordure text-ardoise font-extrabold text-xs">
+                                ✂️ Régler dans 2. Montage
+                            </button>
+                            <button type="button" data-delete-item="${v.id}" class="min-h-[38px] px-3 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-extrabold text-xs">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // --- RENDU ONGLET 2 (FRISE + RÉGLAGES VIDÉO + DRAG-AND-DROP ISOLÉ) ---
+            function renderPresetButtons() {
+                const container = $('preset-card-buttons');
+                if (!container) return;
+                container.innerHTML = PRESET_CARDS.map((p, idx) => `
+                    <button type="button" data-add-preset="${idx}" class="min-h-[42px] px-3.5 py-2 rounded-2xl bg-parchemin hover:bg-miel-soft border-2 border-bordure text-ardoise font-extrabold text-xs sm:text-sm">
+                        + ${p.label}
+                    </button>
+                `).join('');
+            }
+
+            function getEffectiveVideoDuration(v) {
+                const start = Math.max(0, Number(v.trimStart) || 0);
+                const end = Math.max(start + 0.5, Number(v.trimEnd) || Number(v.duration) || 4);
+                const speed = Number(v.speed) || 1;
+                return Number(((end - start) / speed).toFixed(1));
+            }
+
+            function renderTimeline() {
+                const list = $('timeline-list');
+                const emptyHint = $('timeline-empty-hint');
+                if (!list) return;
+
+                const hasVideo = items.some((it) => it.type === 'video');
+                emptyHint?.classList.toggle('hidden', hasVideo);
+
+                if (!items.length) {
+                    list.innerHTML = `
+                        <li class="rounded-2xl border-2 border-dashed border-bordure bg-parchemin/60 p-6 text-center text-sm font-semibold text-ardoise-soft">
+                            Votre frise est vide. Importez une vidéo ou ajoutez un carton preset ci-dessus.
+                        </li>
+                    `;
+                    return;
+                }
+
+                list.innerHTML = items.map((it, idx) => {
+                    const isCard = it.type === 'card';
+                    const effDur = isCard ? (it.duration || 3) : getEffectiveVideoDuration(it);
+                    const badges = [];
+                    if (!isCard) {
+                        if ((it.speed || 1) !== 1) badges.push(`${it.speed}×`);
+                        if ((it.trimStart || 0) > 0 || (it.trimEnd && it.trimEnd < it.duration)) badges.push('coupé');
+                        if ((it.scale || 1) > 1 || it.panX || it.panY) badges.push(`zoom ${Number(it.scale || 1).toFixed(2)}×`);
+                        if (it.flipH) badges.push('miroir');
+                        if (it.overlay?.text) badges.push('texte');
+                    }
+
+                    return `
+                        <li
+                            data-timeline-id="${it.id}"
+                            draggable="true"
+                            class="timeline-item flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-bordure bg-parchemin p-3.5 transition"
+                        >
+                            <div class="flex items-center gap-3 min-w-0">
+                                <button type="button" title="Glisser pour déplacer" class="drag-handle cursor-grab active:cursor-grabbing px-2 py-1.5 rounded-xl bg-white border border-bordure text-ardoise font-extrabold text-sm touch-none">⋮⋮</button>
+                                <span class="w-7 h-7 rounded-full bg-ardoise text-creme text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                                ${isCard
+                                    ? `<span class="w-5 h-5 rounded-md border border-ardoise/30 shrink-0" style="background:${it.bg || '#E8C678'}"></span>`
+                                    : `<span class="text-base shrink-0">🎬</span>`
+                                }
+                                <div class="min-w-0">
+                                    <p class="font-extrabold text-sm text-ardoise truncate">${isCard ? (it.text || 'Color Card') : it.name}</p>
+                                    <p class="text-xs text-ardoise-soft font-medium flex flex-wrap items-center gap-1.5">
+                                        <span>${isCard ? `Carton • ${effDur}s${it.logoEnabled ? ' • Logo PNG transparent' : ''}` : `Vidéo • ${effDur}s`}</span>
+                                        ${badges.map((b) => `<span class="px-1.5 py-0.5 rounded-md bg-white border border-bordure text-[10px] font-extrabold text-ardoise">${b}</span>`).join('')}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${isCard
+                                    ? `<button type="button" data-edit-card="${it.id}" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-miel-doux text-ardoise font-extrabold text-xs">🎨 Modifier</button>`
+                                    : `
+                                        <button type="button" data-edit-clip="${it.id}" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-bleu-couture hover:bg-bleu-couture-dark text-white font-extrabold text-xs">⚙️ Réglages</button>
+                                        <button type="button" data-edit-overlay="${it.id}" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-bordure text-ardoise font-extrabold text-xs">✏️ Texte</button>
+                                    `
+                                }
+                                <button type="button" data-delete-item="${it.id}" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 border border-red-200 text-red-700 font-extrabold text-xs">✕</button>
+                            </div>
+                        </li>
+                    `;
+                }).join('');
+            }
+
+            function moveItemBefore(sourceId, targetId) {
+                if (!sourceId || !targetId || sourceId === targetId) return;
+                const fromIdx = items.findIndex((x) => x.id === sourceId);
+                const toIdx = items.findIndex((x) => x.id === targetId);
+                if (fromIdx < 0 || toIdx < 0) return;
+                const [moved] = items.splice(fromIdx, 1);
+                items.splice(toIdx, 0, moved);
+                renderAll();
+            }
+
+            const timelineList = $('timeline-list');
+            timelineList?.addEventListener('dragstart', (e) => {
+                const li = e.target.closest('.timeline-item');
+                if (!li) return;
+                dragSourceId = li.dataset.timelineId;
+                li.classList.add('dragging');
+                if (e.dataTransfer) e.dataTransfer.setData('text/plain', dragSourceId);
+            });
+            timelineList?.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                const li = e.target.closest('.timeline-item');
+                timelineList.querySelectorAll('.timeline-item').forEach((el) => el.classList.remove('drag-over'));
+                if (li && li.dataset.timelineId !== dragSourceId) li.classList.add('drag-over');
+            });
+            timelineList?.addEventListener('drop', (e) => {
+                e.preventDefault();
+                const li = e.target.closest('.timeline-item');
+                const targetId = li ? li.dataset.timelineId : null;
+                const sourceId = dragSourceId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+                moveItemBefore(sourceId, targetId);
+                dragSourceId = null;
+            });
+            timelineList?.addEventListener('dragend', () => {
+                dragSourceId = null;
+                timelineList.querySelectorAll('.timeline-item').forEach((el) => el.classList.remove('dragging', 'drag-over'));
+            });
+            timelineList?.addEventListener('pointerdown', (e) => {
+                const handle = e.target.closest('.drag-handle');
+                if (!handle) return;
+                const li = handle.closest('.timeline-item');
+                if (!li) return;
+                pointerDragId = li.dataset.timelineId;
+                li.classList.add('dragging');
+            });
+            document.addEventListener('pointermove', (e) => {
+                if (!pointerDragId || !timelineList) return;
+                const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.timeline-item');
+                timelineList.querySelectorAll('.timeline-item').forEach((el) => el.classList.remove('drag-over'));
+                if (target && target.dataset.timelineId !== pointerDragId) target.classList.add('drag-over');
+            });
+            document.addEventListener('pointerup', (e) => {
+                if (!pointerDragId || !timelineList) return;
+                const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.timeline-item');
+                if (target) moveItemBefore(pointerDragId, target.dataset.timelineId);
+                pointerDragId = null;
+                timelineList.querySelectorAll('.timeline-item').forEach((el) => el.classList.remove('dragging', 'drag-over'));
+            });
+
+            // --- MODALE 0 : RÉGLAGES DU CLIP VIDÉO ---
+            function renderClipSpeedButtons() {
+                const speed = Number(clipDraft?.speed) || 1;
+                document.querySelectorAll('#clip-speed-buttons [data-clip-speed]').forEach((btn) => {
+                    const active = Number(btn.dataset.clipSpeed) === speed;
+                    btn.className = `py-2 rounded-xl border-2 text-xs font-extrabold ${active ? 'bg-bleu-couture text-white border-bleu-couture' : 'bg-white text-ardoise border-bordure'}`;
+                });
+            }
+
+            function openClipSettingsModal(videoId) {
+                const vid = items.find((x) => x.id === videoId && x.type === 'video');
+                if (!vid) return;
+                editingClipSettingsId = vid.id;
+                clipDraft = {
+                    speed: Number(vid.speed) || 1,
+                    trimStart: Math.max(0, Number(vid.trimStart) || 0),
+                    trimEnd: Math.max(0.5, Number(vid.trimEnd) || Number(vid.duration) || 4),
+                    duration: Number(vid.duration) || 4,
+                    scale: Math.max(1, Math.min(1.8, Number(vid.scale) || 1)),
+                    panX: Math.max(-40, Math.min(40, Number(vid.panX) || 0)),
+                    panY: Math.max(-40, Math.min(40, Number(vid.panY) || 0)),
+                    flipH: Boolean(vid.flipH)
+                };
+
+                $('clip-settings-name').textContent = vid.name;
+                $('clip-trim-start').value = String(clipDraft.trimStart);
+                $('clip-trim-start').max = String(clipDraft.duration);
+                $('clip-trim-end').value = String(clipDraft.trimEnd);
+                $('clip-trim-end').max = String(clipDraft.duration);
+                $('clip-scale-slider').value = String(clipDraft.scale);
+                $('clip-scale-value').textContent = `${clipDraft.scale.toFixed(2)}×`;
+                $('clip-pan-x-slider').value = String(clipDraft.panX);
+                $('clip-pan-x-value').textContent = `${clipDraft.panX} %`;
+                $('clip-pan-y-slider').value = String(clipDraft.panY);
+                $('clip-pan-y-value').textContent = `${clipDraft.panY} %`;
+                $('clip-flip-h-toggle').checked = clipDraft.flipH;
+
+                renderClipSpeedButtons();
+                $('clip-settings-modal').classList.remove('hidden');
+            }
+
+            $('clip-speed-buttons')?.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-clip-speed]');
+                if (!btn || !clipDraft) return;
+                clipDraft.speed = Number(btn.dataset.clipSpeed) || 1;
+                renderClipSpeedButtons();
+            });
+            $('clip-scale-slider')?.addEventListener('input', (e) => {
+                if (!clipDraft) return;
+                clipDraft.scale = Number(e.target.value) || 1;
+                $('clip-scale-value').textContent = `${clipDraft.scale.toFixed(2)}×`;
+            });
+            $('clip-pan-x-slider')?.addEventListener('input', (e) => {
+                if (!clipDraft) return;
+                clipDraft.panX = Number(e.target.value) || 0;
+                $('clip-pan-x-value').textContent = `${clipDraft.panX} %`;
+            });
+            $('clip-pan-y-slider')?.addEventListener('input', (e) => {
+                if (!clipDraft) return;
+                clipDraft.panY = Number(e.target.value) || 0;
+                $('clip-pan-y-value').textContent = `${clipDraft.panY} %`;
+            });
+            $('clip-settings-reset-btn')?.addEventListener('click', () => {
+                if (!clipDraft) return;
+                clipDraft.speed = 1;
+                clipDraft.trimStart = 0;
+                clipDraft.trimEnd = clipDraft.duration || 4;
+                clipDraft.scale = 1;
+                clipDraft.panX = 0;
+                clipDraft.panY = 0;
+                clipDraft.flipH = false;
+                $('clip-trim-start').value = String(clipDraft.trimStart);
+                $('clip-trim-end').value = String(clipDraft.trimEnd);
+                $('clip-scale-slider').value = '1';
+                $('clip-scale-value').textContent = '1.00×';
+                $('clip-pan-x-slider').value = '0';
+                $('clip-pan-x-value').textContent = '0 %';
+                $('clip-pan-y-slider').value = '0';
+                $('clip-pan-y-value').textContent = '0 %';
+                $('clip-flip-h-toggle').checked = false;
+                renderClipSpeedButtons();
+            });
+            $('clip-settings-close-btn')?.addEventListener('click', () => $('clip-settings-modal').classList.add('hidden'));
+            $('clip-settings-cancel-btn')?.addEventListener('click', () => $('clip-settings-modal').classList.add('hidden'));
+            $('clip-settings-save-btn')?.addEventListener('click', () => {
+                if (!clipDraft || !editingClipSettingsId) return;
+                const vid = items.find((x) => x.id === editingClipSettingsId && x.type === 'video');
+                if (vid) {
+                    const start = Math.max(0, Number($('clip-trim-start').value) || 0);
+                    const end = Math.max(start + 0.5, Number($('clip-trim-end').value) || vid.duration || 4);
+                    vid.speed = clipDraft.speed;
+                    vid.trimStart = start;
+                    vid.trimEnd = end;
+                    vid.scale = clipDraft.scale;
+                    vid.panX = clipDraft.panX;
+                    vid.panY = clipDraft.panY;
+                    vid.flipH = $('clip-flip-h-toggle').checked;
+                }
+                $('clip-settings-modal').classList.add('hidden');
+                renderAll();
+                showToast('Réglages du clip appliqués !', '⚙️');
+            });
+
+            // --- MODALE 1 : TEXTE SUR VIDÉO ---
+            function openOverlayModal(videoId) {
+                const vid = items.find((x) => x.id === videoId && x.type === 'video');
+                if (!vid) return;
+                editingOverlayVideoId = vid.id;
+                const ov = vid.overlay || { text: '', style: 'pill', y: 50, color: '#2C3E47', duration: 3 };
+                $('overlay-text-input').value = ov.text || '';
+                $('overlay-y-slider').value = String(ov.y ?? 50);
+                $('overlay-y-value').textContent = `${ov.y ?? 50} %`;
+                $('overlay-color-input').value = ov.color || '#2C3E47';
+                $('overlay-duration-input').value = String(ov.duration || 3);
+
+                $('overlay-style-buttons').innerHTML = OVERLAY_STYLES.map((st) => `
+                    <button type="button" data-overlay-style="${st.id}" class="py-2 rounded-xl border-2 text-xs font-extrabold ${ov.style === st.id ? 'bg-bleu-couture text-white border-bleu-couture' : 'bg-white text-ardoise border-bordure'}">${st.label}</button>
+                `).join('');
+                $('overlay-modal').classList.remove('hidden');
+            }
+
+            $('overlay-y-slider')?.addEventListener('input', (e) => {
+                $('overlay-y-value').textContent = `${e.target.value} %`;
+            });
+            $('overlay-modal')?.addEventListener('click', (e) => {
+                const snap = e.target.closest('[data-overlay-snap]');
+                if (snap) {
+                    const val = snap.dataset.overlaySnap;
+                    $('overlay-y-slider').value = val;
+                    $('overlay-y-value').textContent = `${val} %`;
+                    return;
+                }
+                const styleBtn = e.target.closest('[data-overlay-style]');
+                if (styleBtn && editingOverlayVideoId) {
+                    const vid = items.find((x) => x.id === editingOverlayVideoId);
+                    if (vid) {
+                        vid.overlay = vid.overlay || {};
+                        vid.overlay.style = styleBtn.dataset.overlayStyle;
+                        openOverlayModal(editingOverlayVideoId);
+                    }
+                }
+            });
+            $('overlay-close-btn')?.addEventListener('click', () => $('overlay-modal').classList.add('hidden'));
+            $('overlay-cancel-btn')?.addEventListener('click', () => $('overlay-modal').classList.add('hidden'));
+            $('overlay-clear-btn')?.addEventListener('click', () => {
+                const vid = items.find((x) => x.id === editingOverlayVideoId);
+                if (vid) vid.overlay = { text: '', style: 'pill', y: 50, color: '#2C3E47', duration: 3 };
+                $('overlay-modal').classList.add('hidden');
+                renderAll();
+                showToast('Texte retiré de la vidéo.', '🗑️');
+            });
+            $('overlay-save-btn')?.addEventListener('click', () => {
+                const vid = items.find((x) => x.id === editingOverlayVideoId);
+                if (vid) {
+                    vid.overlay = {
+                        text: $('overlay-text-input').value.trim(),
+                        style: vid.overlay?.style || 'pill',
+                        y: Number($('overlay-y-slider').value) || 50,
+                        color: $('overlay-color-input').value || '#2C3E47',
+                        duration: Number($('overlay-duration-input').value) || 3
+                    };
+                }
+                $('overlay-modal').classList.add('hidden');
+                renderAll();
+                showToast('Texte enregistré sur la vidéo !', '💬');
+            });
+
+            // --- FONDS PROCÉDURAUX & CACHE IMAGES ---
+            function getCachedCardImage(src, onReady) {
+                if (!src) return null;
+                const existing = cardImageCache.get(src);
+                if (existing && existing.complete && existing.naturalWidth > 0) return existing;
+                if (!existing) {
+                    const img = new Image();
+                    img.onload = () => {
+                        cardImageCache.set(src, img);
+                        if (typeof onReady === 'function') onReady();
+                    };
+                    img.src = src;
+                    cardImageCache.set(src, img);
+                }
+                return null;
+            }
+
+            function getPatternCanvas(patternId) {
+                if (!patternId || patternId === 'none') return null;
+                if (patternCanvasCache.has(patternId)) return patternCanvasCache.get(patternId);
+
+                const c = document.createElement('canvas');
+                c.width = 720;
+                c.height = 1280;
+                const ctx = c.getContext('2d');
+
+                if (patternId === 'patchwork') {
+                    ctx.fillStyle = '#FCFBF7';
+                    ctx.fillRect(0, 0, 720, 1280);
+                    const tiles = ['#E8C678', '#6892A5', '#7A9471', '#F4EFE4'];
+                    const s = 120;
+                    for (let y = 0; y < 1280; y += s) {
+                        for (let x = 0; x < 720; x += s) {
+                            const isBorder = x < s || x >= 720 - s || y < s * 1.4 || y >= 1280 - s * 1.4;
+                            if (isBorder) {
+                                ctx.fillStyle = tiles[(Math.floor(x / s) + Math.floor(y / s)) % tiles.length];
+                                ctx.globalAlpha = 0.35;
+                                ctx.fillRect(x, y, s, s);
+                                ctx.globalAlpha = 0.65;
+                                ctx.strokeStyle = '#2C3E47';
+                                ctx.setLineDash([7, 6]);
+                                ctx.strokeRect(x + 8, y + 8, s - 16, s - 16);
+                                ctx.setLineDash([]);
+                            }
+                        }
+                    }
+                    ctx.globalAlpha = 1;
+                } else if (patternId === 'tapestry') {
+                    ctx.fillStyle = '#F4EFE4';
+                    ctx.fillRect(0, 0, 720, 1280);
+                    ctx.strokeStyle = '#7A9471';
+                    ctx.globalAlpha = 0.25;
+                    for (let y = 60; y < 1280; y += 160) {
+                        for (let x = 60; x < 720; x += 160) {
+                            ctx.beginPath(); ctx.arc(x, y, 36, 0, Math.PI * 2); ctx.stroke();
+                        }
+                    }
+                    ctx.globalAlpha = 1;
+                } else if (patternId === 'linen_spools') {
+                    ctx.fillStyle = '#F7F3EA';
+                    ctx.fillRect(0, 0, 720, 1280);
+                    ctx.strokeStyle = '#DDD4C2';
+                    for (let i = 0; i < 720; i += 14) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 1280); ctx.stroke(); }
+                    for (let j = 0; j < 1280; j += 14) { ctx.beginPath(); ctx.moveTo(0, j); ctx.lineTo(720, j); ctx.stroke(); }
+                } else if (patternId === 'atelier_blue') {
+                    const g = ctx.createLinearGradient(0, 0, 720, 1280);
+                    g.addColorStop(0, '#4E7283'); g.addColorStop(1, '#6892A5');
+                    ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 1280);
+                } else if (patternId === 'honey_gold') {
+                    const g = ctx.createLinearGradient(0, 0, 720, 1280);
+                    g.addColorStop(0, '#F6E3B4'); g.addColorStop(1, '#E8C678');
+                    ctx.fillStyle = g; ctx.fillRect(0, 0, 720, 1280);
+                } else if (patternId === 'jouy') {
+                    ctx.fillStyle = '#FCFBF7';
+                    ctx.fillRect(0, 0, 720, 1280);
+                    ctx.strokeStyle = '#6892A5'; ctx.globalAlpha = 0.2;
+                    for (let y = 0; y < 1280; y += 90) {
+                        ctx.beginPath(); ctx.moveTo(0, y); ctx.bezierCurveTo(240, y - 40, 480, y + 40, 720, y); ctx.stroke();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+
+                patternCanvasCache.set(patternId, c);
+                return c;
+            }
+
+            function drawLogoBadge(ctx, color, w, h) {
+                ctx.save();
+                ctx.font = '700 26px "DM Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = color || '#2C3E47';
+                ctx.globalAlpha = 0.82;
+                ctx.fillText('@couturebylolo66', w / 2, h - 68);
+                ctx.restore();
+            }
+
+            function resolveCardLogoDrawable(card, onImageReady) {
+                if (!card || !card.logoEnabled) return null;
+                const mode = card.logoKeyMode || logoKeyMode;
+                const tol = typeof card.logoKeyTolerance === 'number' ? card.logoKeyTolerance : logoKeyTolerance;
+
+                if (card.logoSource === 'atelier' || (!card.logoDataUrl && atelierLogoCanvas)) {
+                    if (mode === 'none' && atelierLogoDataUrl) {
+                        return getCachedCardImage(atelierLogoDataUrl, onImageReady);
+                    }
+                    return atelierLogoCanvas;
+                }
+
+                const src = card.logoDataUrl || atelierLogoDataUrl;
+                if (!src) return null;
+                return getKeyedLogoCanvas(src, mode, tol, onImageReady) || getCachedCardImage(src, onImageReady);
+            }
+
+            function drawCardLogo(ctx, card, w, h, onImageReady) {
+                const drawable = resolveCardLogoDrawable(card, onImageReady);
+                if (!drawable) return;
+
+                const sizePct = Math.max(12, Math.min(48, Number(card.logoSizePct) || 28));
+                const boxSize = Math.round((w * sizePct) / 100);
+                const pos = card.logoPos || 'bottom';
+                const opacity = pos === 'watermark'
+                    ? Math.min(0.35, typeof card.logoOpacity === 'number' ? card.logoOpacity : 0.25)
+                    : Math.max(0.2, Math.min(1, typeof card.logoOpacity === 'number' ? card.logoOpacity : 1));
+
+                let cx = w / 2;
+                let cy = h * 0.8;
+                if (pos === 'top') { cx = w / 2; cy = 180 + boxSize * 0.35; }
+                else if (pos === 'center') { cx = w / 2; cy = h * 0.5; }
+                else if (pos === 'bottom') { cx = w / 2; cy = h - 205 - boxSize * 0.35; }
+                else if (pos === 'corner') { cx = w - 78 - boxSize * 0.5; cy = 78 + boxSize * 0.5; }
+                else if (pos === 'watermark') { cx = w / 2; cy = h * 0.5; }
+
+                const natW = drawable.naturalWidth || drawable.width || 1;
+                const natH = drawable.naturalHeight || drawable.height || 1;
+
+                ctx.save();
+                ctx.globalAlpha = opacity;
+                if (card.logoFrame) {
+                    const radius = boxSize * 0.56;
+                    ctx.fillStyle = '#FCFBF7';
+                    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = '#E8C678'; ctx.lineWidth = 4; ctx.stroke();
+                    ctx.save();
+                    ctx.beginPath(); ctx.arc(cx, cy, radius - 4, 0, Math.PI * 2); ctx.clip();
+                    ctx.drawImage(drawable, cx - boxSize * 0.48, cy - boxSize * 0.48, boxSize * 0.96, boxSize * 0.96);
+                    ctx.restore();
+                } else {
+                    const ratio = natW / natH;
+                    let dw = boxSize;
+                    let dh = boxSize;
+                    if (ratio > 1) dh = boxSize / ratio;
+                    else dw = boxSize * ratio;
+                    ctx.drawImage(drawable, cx - dw / 2, cy - dh / 2, dw, dh);
+                }
+                ctx.restore();
+            }
+
+            function drawColorCard(ctx, card, w, h, onImageReady) {
+                const bg = card.bg || '#E8C678';
+                const fg = card.fg || '#2C3E47';
+                const mode = card.mode || 'solid';
+                const isPhotoOnly = Boolean(card.imageDataUrl) && card.imageMode === 'photo-only';
+
+                ctx.clearRect(0, 0, w, h);
+
+                if (mode === 'gradient') {
+                    const g = ctx.createLinearGradient(0, 0, w, h);
+                    g.addColorStop(0, bg); g.addColorStop(1, '#FCFBF7');
+                    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+                } else {
+                    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+                }
+
+                if (card.pattern && card.pattern !== 'none') {
+                    const patCanvas = getPatternCanvas(card.pattern);
+                    if (patCanvas) ctx.drawImage(patCanvas, 0, 0, w, h);
+                }
+
+                if (card.imageDataUrl) {
+                    const photoImg = getCachedCardImage(card.imageDataUrl, onImageReady);
+                    if (photoImg) {
+                        const scale = Math.max(w / photoImg.naturalWidth, h / photoImg.naturalHeight);
+                        const dw = photoImg.naturalWidth * scale;
+                        const dh = photoImg.naturalHeight * scale;
+                        ctx.drawImage(photoImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+                    }
+                    if (!isPhotoOnly) {
+                        ctx.fillStyle = `rgba(252, 251, 247, ${card.veilOpacity ?? 0.45})`;
+                        ctx.fillRect(0, 0, w, h);
+                    }
+                }
+
+                if (mode === 'framed' && !isPhotoOnly) {
+                    ctx.strokeStyle = fg; ctx.lineWidth = 4;
+                    ctx.strokeRect(52, 52, w - 104, h - 104);
+                }
+
+                if (!isPhotoOnly) {
+                    ctx.save();
+                    ctx.fillStyle = fg;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const size = Number(card.fontSize) || 76;
+                    ctx.font = `700 ${size}px "Playfair Display", serif`;
+                    ctx.fillText(card.text || 'Color Card', w / 2, h * 0.45, w - 140);
+                    if (card.subtitle) {
+                        ctx.globalAlpha = 0.88;
+                        ctx.font = `600 ${Math.round(size * 0.44)}px "DM Sans", sans-serif`;
+                        ctx.fillText(card.subtitle, w / 2, h * 0.45 + size * 0.92, w - 180);
+                    }
+                    ctx.restore();
+                }
+
+                drawCardLogo(ctx, card, w, h, onImageReady);
+
+                if (card.showSignature !== false && ($('export-logo-badge-toggle')?.checked ?? true)) {
+                    drawLogoBadge(ctx, isPhotoOnly ? '#FFFFFF' : fg, w, h);
+                }
+            }
+
+            // --- MODALE ÉDITEUR COLOR CARD ---
+            function renderCardPreview() {
+                if (!cardDraft) return;
+                const canvas = $('card-preview-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                drawColorCard(ctx, cardDraft, canvas.width, canvas.height, renderCardPreview);
+            }
+
+            function renderCardModalControls() {
+                if (!cardDraft) return;
+
+                $('card-pattern-buttons').innerHTML = PATTERNS.map((p) => `
+                    <button type="button" data-card-pattern="${p.id}" class="py-2 px-2 rounded-xl border-2 text-xs font-extrabold ${cardDraft.pattern === p.id ? 'bg-vert-sauge text-white border-vert-sauge' : 'bg-white text-ardoise border-bordure'}">${p.label}</button>
+                `).join('');
+
+                $('card-mode-buttons').innerHTML = CARD_MODES.map((m) => `
+                    <button type="button" data-card-mode="${m.id}" class="py-2 px-1.5 rounded-xl border-2 text-xs font-extrabold ${(cardDraft.mode || 'solid') === m.id ? 'bg-ardoise text-white border-ardoise' : 'bg-white text-ardoise border-bordure'}">${m.label}</button>
+                `).join('');
+
+                document.querySelectorAll('[data-card-img-mode]').forEach((btn) => {
+                    const active = (cardDraft.imageMode || 'overlay') === btn.dataset.cardImgMode;
+                    btn.className = `py-1.5 rounded-xl border-2 text-xs font-extrabold ${active ? 'bg-bleu-couture text-white border-bleu-couture' : 'bg-white text-ardoise border-bordure'}`;
+                });
+
+                $('btn-card-image-clear').classList.toggle('hidden', !cardDraft.imageDataUrl);
+
+                $('editor-duration-buttons').innerHTML = DURATIONS.map((d) => `
+                    <button type="button" data-card-duration="${d}" class="min-h-[38px] rounded-xl border-2 font-extrabold text-xs ${Number(cardDraft.duration) === d ? 'bg-vert-sauge text-white border-vert-sauge' : 'bg-white text-ardoise border-bordure'}">${d}s</button>
+                `).join('');
+
+                const activeKeyMode = cardDraft.logoKeyMode || logoKeyMode;
+                document.querySelectorAll('[data-key-mode]').forEach((btn) => {
+                    const active = btn.dataset.keyMode === activeKeyMode;
+                    btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${active ? 'bg-vert-sauge text-white border-vert-sauge' : 'bg-parchemin text-ardoise border-bordure'}`;
+                });
+
+                const drawable = resolveCardLogoDrawable(cardDraft, renderCardPreview);
+                $('card-logo-controls').classList.toggle('opacity-50', !cardDraft.logoEnabled);
+                $('btn-card-logo-clear').classList.toggle('hidden', !cardDraft.logoDataUrl && cardDraft.logoSource !== 'atelier');
+                $('card-logo-preview-row').classList.toggle('hidden', !drawable);
+                if (drawable) {
+                    const tempCanvas = document.createElement('canvas');
+                    tempCanvas.width = 120;
+                    tempCanvas.height = 120;
+                    const tctx = tempCanvas.getContext('2d');
+                    tctx.drawImage(drawable, 0, 0, 120, 120);
+                    $('card-logo-thumb').src = tempCanvas.toDataURL('image/png');
+                    $('card-logo-status').textContent = cardDraft.logoSource === 'atelier'
+                        ? 'Logo Atelier Couture by Lolo (fond détouré)'
+                        : 'Logo PNG détouré prêt pour ce carton';
+                }
+
+                $('card-logo-pos-buttons').innerHTML = CARD_LOGO_POSITIONS.map((p) => `
+                    <button type="button" data-card-logo-pos="${p.id}" class="min-h-[36px] px-1.5 py-1 rounded-xl border-2 font-bold text-[11px] ${cardDraft.logoPos === p.id ? 'bg-bleu-couture text-white border-bleu-couture' : 'bg-white text-ardoise border-bordure'}">${p.label}</button>
+                `).join('');
+            }
+
+            function openCardModal(cardId) {
+                const card = items.find((x) => x.id === cardId && x.type === 'card');
+                if (!card) return;
+                editingCardId = card.id;
+                cardDraft = {
+                    ...card,
+                    mode: card.mode || 'solid',
+                    pattern: card.pattern || 'none',
+                    imageDataUrl: card.imageDataUrl || '',
+                    imageMode: card.imageMode || 'overlay',
+                    veilOpacity: typeof card.veilOpacity === 'number' ? card.veilOpacity : 0.45,
+                    logoEnabled: Boolean(card.logoEnabled),
+                    logoDataUrl: card.logoDataUrl || '',
+                    logoSource: card.logoSource || 'atelier',
+                    logoKeyMode: card.logoKeyMode || logoKeyMode,
+                    logoKeyTolerance: typeof card.logoKeyTolerance === 'number' ? card.logoKeyTolerance : logoKeyTolerance,
+                    logoPos: card.logoPos || 'bottom',
+                    logoSizePct: typeof card.logoSizePct === 'number' ? card.logoSizePct : 28,
+                    logoOpacity: typeof card.logoOpacity === 'number' ? card.logoOpacity : 1,
+                    logoFrame: Boolean(card.logoFrame)
+                };
+
+                $('editor-text-input').value = cardDraft.text || '';
+                $('editor-subtitle-input').value = cardDraft.subtitle || '';
+                $('editor-size-slider').value = String(cardDraft.fontSize || 76);
+                $('editor-size-value').textContent = `${cardDraft.fontSize || 76} px`;
+                $('editor-bg-custom').value = /^#[0-9A-Fa-f]{6}$/.test(cardDraft.bg) ? cardDraft.bg : '#E8C678';
+                $('editor-fg-custom').value = /^#[0-9A-Fa-f]{6}$/.test(cardDraft.fg) ? cardDraft.fg : '#2C3E47';
+                $('editor-signature-toggle').checked = cardDraft.showSignature !== false;
+                $('card-veil-slider').value = String(Math.round((cardDraft.veilOpacity || 0.45) * 100));
+                $('card-veil-value').textContent = `${Math.round((cardDraft.veilOpacity || 0.45) * 100)} %`;
+                $('card-logo-enabled-toggle').checked = Boolean(cardDraft.logoEnabled);
+                $('logo-key-tolerance').value = String(cardDraft.logoKeyTolerance);
+                $('logo-key-tolerance-value').textContent = String(cardDraft.logoKeyTolerance);
+                $('card-logo-size-slider').value = String(cardDraft.logoSizePct);
+                $('card-logo-size-value').textContent = `${cardDraft.logoSizePct} %`;
+                $('card-logo-opacity-slider').value = String(Math.round(cardDraft.logoOpacity * 100));
+                $('card-logo-opacity-value').textContent = `${Math.round(cardDraft.logoOpacity * 100)} %`;
+                $('card-logo-frame-toggle').checked = Boolean(cardDraft.logoFrame);
+
+                renderCardModalControls();
+                renderCardPreview();
+                $('card-editor-modal').classList.remove('hidden');
+            }
+
+            $('card-image-input')?.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                if (!file || !cardDraft) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    cardDraft.imageDataUrl = String(reader.result || '');
+                    getCachedCardImage(cardDraft.imageDataUrl, renderCardPreview);
+                    renderCardModalControls();
+                    renderCardPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $('btn-card-image-clear')?.addEventListener('click', () => {
+                if (!cardDraft) return;
+                cardDraft.imageDataUrl = '';
+                renderCardModalControls();
+                renderCardPreview();
+            });
+
+            $('card-logo-input')?.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                e.target.value = '';
+                if (!file || !cardDraft) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || '');
+                    cardDraft.logoDataUrl = dataUrl;
+                    cardDraft.logoSource = 'custom';
+                    cardDraft.logoEnabled = true;
+                    $('card-logo-enabled-toggle').checked = true;
+                    getKeyedLogoCanvas(dataUrl, cardDraft.logoKeyMode, cardDraft.logoKeyTolerance, () => {
+                        renderCardModalControls();
+                        renderCardPreview();
+                    });
+                    renderCardModalControls();
+                    renderCardPreview();
+                    showToast('Logo importé et détouré !', '🏷️');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            $('btn-card-logo-atelier')?.addEventListener('click', () => {
+                if (!cardDraft) return;
+                cardDraft.logoSource = 'atelier';
+                cardDraft.logoDataUrl = atelierLogoDataUrl;
+                cardDraft.logoEnabled = true;
+                $('card-logo-enabled-toggle').checked = true;
+                renderCardModalControls();
+                renderCardPreview();
+                showToast('Logo Atelier transparent appliqué !', '✨');
+            });
+
+            $('btn-card-logo-clear')?.addEventListener('click', () => {
+                if (!cardDraft) return;
+                cardDraft.logoDataUrl = '';
+                cardDraft.logoSource = 'none';
+                cardDraft.logoEnabled = false;
+                $('card-logo-enabled-toggle').checked = false;
+                renderCardModalControls();
+                renderCardPreview();
+            });
+
+            $('logo-key-tolerance')?.addEventListener('input', (e) => {
+                if (!cardDraft) return;
+                const tol = Number(e.target.value) || 38;
+                cardDraft.logoKeyTolerance = tol;
+                logoKeyTolerance = tol;
+                $('logo-key-tolerance-value').textContent = String(tol);
+                keyedLogoCache.clear();
+                renderCardModalControls();
+                renderCardPreview();
+            });
+
+            $('card-logo-enabled-toggle')?.addEventListener('change', (e) => {
+                if (!cardDraft) return;
+                cardDraft.logoEnabled = e.target.checked;
+                renderCardModalControls();
+                renderCardPreview();
+            });
+
+            $('card-logo-size-slider')?.addEventListener('input', (e) => {
+                if (!cardDraft) return;
+                cardDraft.logoSizePct = Number(e.target.value) || 28;
+                $('card-logo-size-value').textContent = `${cardDraft.logoSizePct} %`;
+                renderCardPreview();
+            });
+
+            $('card-logo-opacity-slider')?.addEventListener('input', (e) => {
+                if (!cardDraft) return;
+                cardDraft.logoOpacity = (Number(e.target.value) || 100) / 100;
+                $('card-logo-opacity-value').textContent = `${Math.round(cardDraft.logoOpacity * 100)} %`;
+                renderCardPreview();
+            });
+
+            $('card-logo-frame-toggle')?.addEventListener('change', (e) => {
+                if (!cardDraft) return;
+                cardDraft.logoFrame = e.target.checked;
+                renderCardPreview();
+            });
+
+            $('editor-text-input')?.addEventListener('input', (e) => { if (cardDraft) { cardDraft.text = e.target.value; renderCardPreview(); } });
+            $('editor-subtitle-input')?.addEventListener('input', (e) => { if (cardDraft) { cardDraft.subtitle = e.target.value; renderCardPreview(); } });
+            $('editor-bg-custom')?.addEventListener('input', (e) => { if (cardDraft) { cardDraft.bg = e.target.value; renderCardPreview(); } });
+            $('editor-fg-custom')?.addEventListener('input', (e) => { if (cardDraft) { cardDraft.fg = e.target.value; renderCardPreview(); } });
+            $('editor-size-slider')?.addEventListener('input', (e) => {
+                if (!cardDraft) return;
+                cardDraft.fontSize = Number(e.target.value) || 76;
+                $('editor-size-value').textContent = `${cardDraft.fontSize} px`;
+                renderCardPreview();
+            });
+            $('card-veil-slider')?.addEventListener('input', (e) => {
+                if (!cardDraft) return;
+                const pct = Number(e.target.value) || 0;
+                cardDraft.veilOpacity = pct / 100;
+                $('card-veil-value').textContent = `${pct} %`;
+                renderCardPreview();
+            });
+            $('editor-signature-toggle')?.addEventListener('change', (e) => {
+                if (!cardDraft) return;
+                cardDraft.showSignature = e.target.checked;
+                renderCardPreview();
+            });
+
+            $('card-editor-modal')?.addEventListener('click', (e) => {
+                if (!cardDraft) return;
+                const keyBtn = e.target.closest('[data-key-mode]');
+                if (keyBtn) {
+                    cardDraft.logoKeyMode = keyBtn.dataset.keyMode;
+                    logoKeyMode = keyBtn.dataset.keyMode;
+                    keyedLogoCache.clear();
+                    renderCardModalControls();
+                    renderCardPreview();
+                    return;
+                }
+                const patBtn = e.target.closest('[data-card-pattern]');
+                if (patBtn) { cardDraft.pattern = patBtn.dataset.cardPattern; renderCardModalControls(); renderCardPreview(); return; }
+                const modeBtn = e.target.closest('[data-card-mode]');
+                if (modeBtn) { cardDraft.mode = modeBtn.dataset.cardMode; renderCardModalControls(); renderCardPreview(); return; }
+                const imgModeBtn = e.target.closest('[data-card-img-mode]');
+                if (imgModeBtn) { cardDraft.imageMode = imgModeBtn.dataset.cardImgMode; renderCardModalControls(); renderCardPreview(); return; }
+                const durBtn = e.target.closest('[data-card-duration]');
+                if (durBtn) { cardDraft.duration = Number(durBtn.dataset.cardDuration) || 3; renderCardModalControls(); return; }
+                const logoPosBtn = e.target.closest('[data-card-logo-pos]');
+                if (logoPosBtn) { cardDraft.logoPos = logoPosBtn.dataset.cardLogoPos; renderCardModalControls(); renderCardPreview(); }
+            });
+
+            $('card-close-btn')?.addEventListener('click', () => $('card-editor-modal').classList.add('hidden'));
+            $('card-cancel-btn')?.addEventListener('click', () => $('card-editor-modal').classList.add('hidden'));
+            $('card-save-btn')?.addEventListener('click', () => {
+                if (!cardDraft || !editingCardId) return;
+                const idx = items.findIndex((x) => x.id === editingCardId);
+                if (idx >= 0) items[idx] = { ...cardDraft };
+                $('card-editor-modal').classList.add('hidden');
+                renderAll();
+                showToast('Color Card enregistrée !', '🎨');
+            });
+
+            // --- DÉLÉGATION D'ACTIONS ---
+            document.addEventListener('click', (e) => {
+                const presetBtn = e.target.closest('[data-add-preset]');
+                if (presetBtn) {
+                    const p = PRESET_CARDS[Number(presetBtn.dataset.addPreset)];
+                    if (p) {
+                        items.push({
+                            id: uid('card'),
+                            type: 'card',
+                            text: p.text,
+                            subtitle: p.subtitle,
+                            bg: p.bg,
+                            fg: p.fg,
+                            mode: 'solid',
+                            pattern: p.pattern,
+                            fontSize: 76,
+                            duration: 3,
+                            showSignature: true,
+                            imageDataUrl: '',
+                            imageMode: 'overlay',
+                            veilOpacity: 0.45,
+                            logoEnabled: true,
+                            logoDataUrl: atelierLogoDataUrl,
+                            logoSource: 'atelier',
+                            logoKeyMode: 'auto',
+                            logoKeyTolerance: 38,
+                            logoPos: 'bottom',
+                            logoSizePct: 26,
+                            logoOpacity: 0.95,
+                            logoFrame: false
+                        });
+                        renderAll();
+                        showToast(`Carton « ${p.label} » ajouté !`, '➕');
+                    }
+                    return;
+                }
+
+                const clipBtn = e.target.closest('[data-edit-clip]');
+                if (clipBtn) { openClipSettingsModal(clipBtn.dataset.editClip); return; }
+
+                const overlayBtn = e.target.closest('[data-edit-overlay]');
+                if (overlayBtn) { openOverlayModal(overlayBtn.dataset.editOverlay); return; }
+
+                const cardBtn = e.target.closest('[data-edit-card]');
+                if (cardBtn) { openCardModal(cardBtn.dataset.editCard); return; }
+
+                const delBtn = e.target.closest('[data-delete-item]');
+                if (delBtn) {
+                    items = items.filter((x) => x.id !== delBtn.dataset.deleteItem);
+                    renderAll();
+                    showToast('Élément retiré.', '🗑️');
+                }
+            });
+
+            // --- APERÇU & EXPORT 720x1280 ---
+            function drawOverlayOnCanvas(ctx, overlay, w, h) {
+                if (!overlay || !overlay.text) return;
+                const y = (Math.max(0, Math.min(100, Number(overlay.y) || 50)) / 100) * h;
+                ctx.save();
+                ctx.font = '800 38px "DM Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const metrics = ctx.measureText(overlay.text);
+                const padX = 36;
+                const boxW = Math.min(w - 80, metrics.width + padX * 2);
+                const boxH = 74;
+
+                if (overlay.style === 'ribbon') {
+                    ctx.fillStyle = 'rgba(252, 251, 247, 0.92)';
+                    ctx.fillRect(0, y - boxH / 2, w, boxH);
+                } else if (overlay.style === 'pill') {
+                    ctx.fillStyle = 'rgba(252, 251, 247, 0.94)';
+                    ctx.beginPath();
+                    ctx.roundRect((w - boxW) / 2, y - boxH / 2, boxW, boxH, 37);
+                    ctx.fill();
+                } else {
+                    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                    ctx.shadowBlur = 12;
+                }
+
+                ctx.fillStyle = overlay.color || '#2C3E47';
+                ctx.fillText(overlay.text, w / 2, y, w - 100);
+                ctx.restore();
+            }
+
+            function drawVideoFrameOnCanvas(ctx, item, vidEl, w, h) {
+                ctx.fillStyle = '#2C3E47';
+                ctx.fillRect(0, 0, w, h);
+
+                if (vidEl && vidEl.readyState >= 2) {
+                    const vw = vidEl.videoWidth || w;
+                    const vh = vidEl.videoHeight || h;
+                    const baseScale = Math.max(w / vw, h / vh);
+                    const zoom = Math.max(1, Number(item.scale) || 1);
+                    const dw = vw * baseScale * zoom;
+                    const dh = vh * baseScale * zoom;
+                    const offsetX = ((Number(item.panX) || 0) / 100) * w;
+                    const offsetY = ((Number(item.panY) || 0) / 100) * h;
+
+                    ctx.save();
+                    ctx.translate(w / 2 + offsetX, h / 2 + offsetY);
+                    if (item.flipH) ctx.scale(-1, 1);
+                    ctx.drawImage(vidEl, -dw / 2, -dh / 2, dw, dh);
+                    ctx.restore();
+                }
+
+                if (item.overlay?.text) {
+                    drawOverlayOnCanvas(ctx, item.overlay, w, h);
+                }
+                if ($('export-logo-badge-toggle')?.checked ?? true) {
+                    drawLogoBadge(ctx, '#FCFBF7', w, h);
+                }
+            }
+
+            function renderExportPreview() {
+                const canvas = $('export-preview-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const firstCard = items.find((x) => x.type === 'card');
+                if (firstCard) {
+                    drawColorCard(ctx, firstCard, canvas.width, canvas.height, renderExportPreview);
+                    return;
+                }
+                ctx.fillStyle = '#F4EFE4';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#2C3E47';
+                ctx.font = '700 40px "Playfair Display", serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Atelier Couture by Lolo', canvas.width / 2, canvas.height * 0.45);
+                if ($('export-logo-badge-toggle')?.checked ?? true) {
+                    drawLogoBadge(ctx, '#6892A5', canvas.width, canvas.height);
+                }
+            }
+
+            $('export-logo-badge-toggle')?.addEventListener('change', renderExportPreview);
+
+            $('btn-regen-caption')?.addEventListener('click', () => {
+                const cardTitles = items.filter((x) => x.type === 'card').map((x) => x.text).filter(Boolean);
+                const videoCount = items.filter((x) => x.type === 'video').length;
+                const stepsText = cardTitles.length ? `Étapes : ${cardTitles.join(' • ')}. ` : '';
+                $('caption-textarea').value = `${stepsText}${videoCount} extrait(s) de couture à l'atelier ✨✂️ #couture #coutureaddict #faitmain #diycouture #couturebylolo66`;
+                showToast('Légende adaptée au montage !', '✨');
+            });
+
+            $('btn-export-reel')?.addEventListener('click', async () => {
+                if (!items.length) {
+                    showToast('Ajoutez au moins une vidéo ou une Color Card.', '⚠️');
+                    return;
+                }
+
+                const canvas = $('export-preview-canvas');
+                const ctx = canvas.getContext('2d');
+                const bar = $('export-progress-bar');
+                const pctLabel = $('export-progress-pct');
+                const statusLabel = $('export-status-text');
+
+                items.filter((it) => it.type === 'card' && it.pattern && it.pattern !== 'none')
+                    .forEach((it) => getPatternCanvas(it.pattern));
+
+                const assets = items
+                    .filter((it) => it.type === 'card')
+                    .flatMap((it) => [it.imageDataUrl, it.logoDataUrl])
+                    .filter(Boolean);
+
+                await Promise.all(assets.map((src) => new Promise((res) => {
+                    const cached = cardImageCache.get(src);
+                    if (cached && cached.complete) return res();
+                    const img = new Image();
+                    img.onload = () => { cardImageCache.set(src, img); res(); };
+                    img.onerror = res;
+                    img.src = src;
+                })));
+
+                if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+                    statusLabel.textContent = 'Export vidéo non supporté sur ce navigateur (aperçu prêt).';
+                    showToast('Export vidéo indisponible sur ce navigateur.', '⚠️');
+                    return;
+                }
+
+                const mimeTypes = ['video/webm;codecs=vp9', 'video/webm', 'video/mp4'];
+                const mimeType = mimeTypes.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+                const stream = canvas.captureStream(24);
+                let recorder;
+                try {
+                    recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+                } catch (_) {
+                    recorder = new MediaRecorder(stream);
+                }
+
+                const chunks = [];
+                recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size) chunks.push(ev.data); };
+                const finished = new Promise((res) => { recorder.onstop = res; });
+
+                const totalDuration = items.reduce((acc, it) => acc + (it.type === 'card' ? (Number(it.duration) || 3) : getEffectiveVideoDuration(it)), 0) || 1;
+                let elapsed = 0;
+
+                recorder.start();
+                statusLabel.textContent = 'Assemblage du Reel en cours…';
+
+                for (const it of items) {
+                    const isCard = it.type === 'card';
+                    const dur = isCard
+                        ? Math.max(1.2, Math.min(8, Number(it.duration) || 3))
+                        : Math.max(1.2, Math.min(18, getEffectiveVideoDuration(it)));
+                    const steps = Math.max(8, Math.round(dur * 8));
+
+                    let vidEl = null;
+                    const trimStart = Math.max(0, Number(it.trimStart) || 0);
+                    const trimEnd = Math.max(trimStart + 0.5, Number(it.trimEnd) || Number(it.duration) || 4);
+                    const speed = Math.max(0.5, Math.min(2, Number(it.speed) || 1));
+
+                    if (!isCard && it.url) {
+                        vidEl = document.createElement('video');
+                        vidEl.src = it.url;
+                        vidEl.muted = true;
+                        vidEl.playsInline = true;
+                        vidEl.playbackRate = speed;
+                        await new Promise((res) => {
+                            vidEl.onloadeddata = res;
+                            vidEl.onerror = res;
+                            setTimeout(res, 1200);
+                        });
+                        try { vidEl.currentTime = trimStart; } catch (_) {}
+                        try { await vidEl.play(); } catch (_) {}
+                    }
+
+                    for (let s = 0; s < steps; s++) {
+                        if (isCard) {
+                            drawColorCard(ctx, it, canvas.width, canvas.height);
+                        } else {
+                            if (vidEl && vidEl.readyState >= 2) {
+                                const targetTime = Math.min(trimEnd, trimStart + (s / steps) * (trimEnd - trimStart));
+                                if (Math.abs(vidEl.currentTime - targetTime) > 0.35) {
+                                    try { vidEl.currentTime = targetTime; } catch (_) {}
+                                }
+                            }
+                            drawVideoFrameOnCanvas(ctx, it, vidEl, canvas.width, canvas.height);
+                        }
+                        const currentPct = Math.min(99, Math.round(((elapsed + (s / steps) * dur) / totalDuration) * 100));
+                        if (bar) bar.style.width = `${currentPct}%`;
+                        if (pctLabel) pctLabel.textContent = `${currentPct} %`;
+                        await new Promise((r) => setTimeout(r, (dur * 1000) / steps));
+                    }
+                    if (vidEl) vidEl.pause();
+                    elapsed += dur;
+                }
+
+                recorder.stop();
+                await finished;
+
+                const blob = new Blob(chunks, { type: recorder.mimeType || 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                const link = $('download-reel-link');
+                const player = $('exported-video-player');
+                if (link) {
+                    link.href = url;
+                    link.download = `reel-couture-by-lolo.${blob.type.includes('mp4') ? 'mp4' : 'webm'}`;
+                    link.classList.remove('hidden');
+                }
+                if (player) {
+                    player.src = url;
+                    player.classList.remove('hidden');
+                }
+
+                if (bar) bar.style.width = '100%';
+                if (pctLabel) pctLabel.textContent = '100 %';
+                statusLabel.textContent = 'Reel prêt à télécharger !';
+                showToast('Export terminé !', '🎉');
+            });
+
+            $('btn-copy-caption')?.addEventListener('click', () => {
+                const ta = $('caption-textarea');
+                if (!ta) return;
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Légende copiée !', '📋');
+                } catch (_) {
+                    showToast('Sélectionnez et copiez la légende.', 'ℹ️');
+                }
+            });
+
+            function renderAll() {
+                renderVideosGrid();
+                renderPresetButtons();
+                renderTimeline();
+                renderExportPreview();
+                applySimpleModeUI();
+            }
+
+            buildDefaultCoutureByLoloLogo();
+
+            items.push({
+                id: uid('card'),
+                type: 'card',
+                text: '1 : Patron',
+                subtitle: 'Atelier @couturebylolo66',
+                bg: '#E8C678',
+                fg: '#2C3E47',
+                mode: 'solid',
+                pattern: 'patchwork',
+                fontSize: 76,
+                duration: 3,
+                showSignature: true,
+                imageDataUrl: '',
+                imageMode: 'overlay',
+                veilOpacity: 0.45,
+                logoEnabled: true,
+                logoDataUrl: atelierLogoDataUrl,
+                logoSource: 'atelier',
+                logoKeyMode: 'auto',
+                logoKeyTolerance: 38,
+                logoPos: 'bottom',
+                logoSizePct: 26,
+                logoOpacity: 0.95,
+                logoFrame: false
+            });
+
+            bindSimpleModeSwitch();
+            bindStepTabs();
+            switchTab(1, { scrollToTop: false });
+            renderAll();
+        })();
+    </script>
+</body>
+</html>
